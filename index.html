@@ -4,200 +4,502 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DARK ZONE</title>
-
+<title>DARK ZONE — Gaming Portal</title>
+<meta name="theme-color" content="#090909">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --red:#ff253a;
+  --bg:#080808;
+  --card:#141414;
+  --muted:#999;
 }
-
-html {
-    scroll-behavior: smooth;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:#fff;
+  font-family:Arial,sans-serif;overflow-x:hidden;
 }
-
-body {
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,90%);margin:auto}
+header{
+  position:fixed;top:0;width:100%;z-index:20;
+  background:#080808eF;backdrop-filter:blur(12px);
+  border-bottom:1px solid #252525;
 }
-
-header {
-    background: #111;
-    padding: 20px;
-    text-align: center;
-    border-bottom: 2px solid red;
+.nav{
+  height:72px;display:flex;align-items:center;
+  justify-content:space-between;
 }
-
-.logo {
-    color: #ff2020;
-    font-size: 28px;
-    letter-spacing: 4px;
-    font-weight: bold;
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{color:#ccc;font-size:14px;transition:.2s}
+.nav-links a:hover{color:var(--red)}
+.menu-btn{
+  display:none;background:none;border:0;color:white;
+  font-size:26px;
 }
-
-nav {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 18px;
+.hero{
+  min-height:650px;display:flex;align-items:center;
+  position:relative;overflow:hidden;padding:130px 0 90px;
+  background:
+  radial-gradient(ellipse at 75% 45%,#68101b55,transparent 55%),
+  linear-gradient(120deg,#090909,#10090b);
 }
-
-nav a {
-    color: white;
-    text-decoration: none;
-    transition: 0.3s;
+.hero:after{
+  content:"";position:absolute;width:420px;height:420px;
+  border:1px solid #ff253a33;border-radius:50%;
+  right:8%;top:18%;box-shadow:0 0 100px #ff253a18;
 }
-
-nav a:hover {
-    color: red;
+.hero-content{position:relative;z-index:2;max-width:680px}
+.tag{
+  color:var(--red);font-size:12px;letter-spacing:4px;
+  font-weight:bold;margin-bottom:20px;
 }
-
-section {
-    padding: 65px 20px;
-    text-align: center;
-    max-width: 850px;
-    margin: auto;
+h1{font-size:clamp(48px,9vw,92px);line-height:.95;
+  font-weight:900;letter-spacing:-4px}
+h1 span{color:var(--red)}
+.hero p{color:#aaa;line-height:1.7;max-width:520px;margin:25px 0}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 22px;border:1px solid var(--red);
+  background:var(--red);color:white;border-radius:5px;
+  font-weight:bold;transition:.25s;
 }
-
-.hero {
-    padding-top: 100px;
-    padding-bottom: 100px;
+.btn:hover{background:transparent;transform:translateY(-3px)}
+.btn.secondary{background:transparent;margin-left:10px}
+.btn.secondary:hover{background:var(--red)}
+section{padding:90px 0;scroll-margin-top:70px}
+.section-head{margin-bottom:35px}
+.section-head small{color:var(--red);letter-spacing:3px;font-weight:bold}
+.section-head h2{font-size:36px;margin-top:10px}
+.section-head p{color:var(--muted);margin-top:10px;line-height:1.6}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:-35px;position:relative;z-index:3;
 }
-
-.hero h1 {
-    font-size: 42px;
-    margin-bottom: 20px;
+.stat{
+  background:#151515;border:1px solid #292929;
+  padding:25px;border-radius:8px;text-align:center;
 }
-
-.red {
-    color: #ff2020;
+.stat strong{font-size:30px;color:var(--red);display:block}
+.stat span{color:#999;font-size:13px}
+.game-grid,.mod-grid,.news-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
 }
-
-p {
-    color: #aaa;
-    line-height: 1.7;
+.game-card,.mod-card,.news-card{
+  background:var(--card);border:1px solid #292929;
+  border-radius:9px;overflow:hidden;transition:.3s;
 }
-
-.card {
-    background: #151515;
-    border: 1px solid #333;
-    border-radius: 15px;
-    padding: 30px;
-    margin-top: 25px;
-    transition: 0.3s;
+.game-card:hover,.mod-card:hover,.news-card:hover{
+  transform:translateY(-7px);border-color:var(--red);
+  box-shadow:0 10px 35px #ff253a16;
 }
-
-.card:hover {
-    border-color: red;
-    transform: translateY(-5px);
+.game-art{
+  height:155px;display:flex;align-items:center;
+  justify-content:center;font-size:48px;
+  background:radial-gradient(circle,#52121c,#171010 70%);
 }
-
-button {
-    background: #ed1717;
-    color: white;
-    padding: 14px 25px;
-    border: none;
-    border-radius: 8px;
-    margin-top: 20px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
+.game-card:nth-child(2) .game-art{
+  background:radial-gradient(circle,#243d50,#10151a 70%);
 }
-
-button:hover {
-    background: #a00000;
-    transform: scale(1.05);
+.game-info{padding:22px}
+.game-info h3{font-size:21px;margin-bottom:10px}
+.game-info p{color:#999;font-size:14px;line-height:1.6}
+.game-info .btn{margin-top:18px}
+.toolbar{
+  display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px;
 }
-
-footer {
-    background: #111;
-    padding: 25px;
-    text-align: center;
-    border-top: 1px solid #333;
+.search{
+  flex:1;min-width:190px;background:#151515;
+  border:1px solid #333;border-radius:5px;
+  padding:13px;color:white;outline:none;
 }
-
-#message {
-    margin-top: 15px;
-    color: #ff2020;
-    font-weight: bold;
+.search:focus{border-color:var(--red)}
+.filter{
+  background:#151515;color:white;border:1px solid #333;
+  border-radius:5px;padding:12px;
 }
-
+.mod-card{padding:22px;position:relative}
+.mod-icon{
+  width:52px;height:52px;border-radius:10px;
+  display:grid;place-items:center;background:#301016;
+  color:var(--red);font-size:25px;margin-bottom:18px;
+}
+.mod-card h3{font-size:20px;margin-bottom:8px}
+.mod-card p{color:#999;font-size:14px;line-height:1.6;min-height:45px}
+.mod-meta{display:flex;justify-content:space-between;
+  color:#888;font-size:12px;margin:18px 0}
+.mod-actions{display:flex;gap:8px}
+.mod-actions button{
+  flex:1;padding:11px;border-radius:4px;
+  border:1px solid #444;background:#202020;color:white;
+}
+.mod-actions button:hover{border-color:var(--red);color:var(--red)}
+.mod-actions .details{background:var(--red);border-color:var(--red)}
+.fav.active{color:var(--red);border-color:var(--red)}
+.empty{color:#888;grid-column:1/-1;padding:30px;text-align:center}
+.pubg{
+  background:radial-gradient(ellipse at 80% 40%,#5b261c55,transparent 50%),#111;
+  border:1px solid #43251d;border-radius:12px;
+  padding:35px;display:grid;grid-template-columns:1fr 1fr;gap:30px;
+}
+.pubg h3{font-size:32px;margin:12px 0}
+.pubg p{color:#aaa;line-height:1.7}
+.player-id{
+  margin-top:22px;padding:18px;background:#080808;
+  border:1px solid #39302d;border-radius:7px;
+}
+.player-id small{color:#999}
+.player-id strong{display:block;font-size:25px;letter-spacing:2px;margin:8px 0}
+.id-copy{width:100%;margin-top:10px}
+.pubg-note{font-size:12px!important;margin-top:12px}
+.news-card{padding:23px}
+.news-card .news-icon{font-size:30px;margin-bottom:18px}
+.news-card h3{margin-bottom:10px}
+.news-card p{color:#999;font-size:14px;line-height:1.6}
+.about-box{
+  border:1px solid #292929;background:#121212;
+  padding:30px;border-radius:9px;line-height:1.8;color:#aaa;
+}
+.about-box strong{color:white}
+footer{border-top:1px solid #292929;padding:30px 0;color:#888}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer span{color:var(--red)}
+.modal{
+  display:none;position:fixed;inset:0;z-index:50;
+  background:#000c;align-items:center;justify-content:center;padding:20px;
+}
+.modal.open{display:flex}
+.modal-box{
+  width:min(500px,100%);background:#151515;
+  border:1px solid #444;border-radius:10px;padding:28px;
+  position:relative;animation:pop .25s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.close{
+  position:absolute;right:15px;top:12px;
+  background:none;border:0;color:#aaa;font-size:25px;
+}
+.modal-box h3{font-size:25px;margin:15px 0}
+.modal-box p{color:#aaa;line-height:1.7;margin-bottom:20px}
+.reveal{
+  opacity:0;transform:translateY(35px);
+  transition:opacity .65s ease,transform .65s ease;
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+@media(max-width:750px){
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:72px;left:0;width:100%;
+    background:#101010;padding:22px;flex-direction:column;
+    border-bottom:1px solid #333;
+  }
+  .nav-links.open{display:flex}
+  .hero{min-height:590px}
+  .hero:after{right:-220px}
+  .stats{grid-template-columns:1fr;margin-top:15px}
+  .game-grid,.mod-grid,.news-grid{grid-template-columns:1fr}
+  .pubg{grid-template-columns:1fr;padding:24px}
+  section{padding:70px 0}
+  .section-head h2{font-size:30px}
+  .btn.secondary{margin:10px 0 0}
+  .player-id strong{font-size:21px}
+}
 </style>
 </head>
-
 <body>
 
 <header>
-    <div class="logo">DARK ZONE</div>
-
-    <nav>
-        <a href="#home">Главная</a>
-        <a href="#about">О сайте</a>
-        <a href="#projects">Проекты</a>
-        <a href="#contact">Контакты</a>
+  <div class="container nav">
+    <a class="logo" href="#home">DARK<span>ZONE</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Главная</a>
+      <a href="#games">Игры</a>
+      <a href="#mods">Моды</a>
+      <a href="#pubg">PUBG</a>
+      <a href="#about">О сайте</a>
     </nav>
+  </div>
 </header>
 
+<main>
 <section class="hero" id="home">
-    <h1>WELCOME TO <span class="red">DARK ZONE</span></h1>
-    <p>Мой первый полноценный веб-проект.</p>
-    <p>Создан на Android с помощью Termux.</p>
+  <div class="container hero-content">
+    <div class="tag">WELCOME TO DARK ZONE</div>
+    <h1>ENTER THE<br><span>DARK SIDE.</span></h1>
+    <p>Игровое пространство для тех, кто любит Minecraft, PUBG Mobile и атмосферу настоящего гейминга.</p>
+    <a class="btn" href="#games">Исследовать сайт →</a>
+    <a class="btn secondary" href="#pubg">Мой PUBG</a>
+  </div>
+</section>
 
-    <button onclick="welcome()">Войти на сайт</button>
-    <div id="message"></div>
+<div class="container stats reveal">
+  <div class="stat"><strong>02</strong><span>Игровых направления</span></div>
+  <div class="stat"><strong>24/7</strong><span>Игровая атмосфера</span></div>
+  <div class="stat"><strong>V6</strong><span>Версия портала</span></div>
+</div>
+
+<section id="games">
+  <div class="container">
+    <div class="section-head reveal">
+      <small>EXPLORE</small>
+      <h2>Игровой мир</h2>
+      <p>Выбирай игру и переходи к нужному разделу.</p>
+    </div>
+    <div class="game-grid">
+      <article class="game-card reveal">
+        <div class="game-art">⛏️</div>
+        <div class="game-info">
+          <h3>Minecraft</h3>
+          <p>Моды, дополнения, оптимизация и полезные инструменты для игры.</p>
+          <a class="btn" href="#mods">Открыть каталог</a>
+        </div>
+      </article>
+      <article class="game-card reveal">
+        <div class="game-art">🎯</div>
+        <div class="game-info">
+          <h3>PUBG Mobile</h3>
+          <p>Мой игровой профиль. Скопируй ID и найди меня в игре.</p>
+          <a class="btn" href="#pubg">Мой профиль</a>
+        </div>
+      </article>
+      <article class="game-card reveal">
+        <div class="game-art">⚡</div>
+        <div class="game-info">
+          <h3>Coming Soon</h3>
+          <p>Новые игры и интересные разделы появятся здесь позже.</p>
+          <a class="btn" href="#about">О проекте</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="mods">
+  <div class="container">
+    <div class="section-head reveal">
+      <small>MINECRAFT COLLECTION</small>
+      <h2>Каталог модов</h2>
+      <p>Ищи дополнения и добавляй понравившиеся в избранное.</p>
+    </div>
+    <div class="toolbar reveal">
+      <input class="search" id="search" placeholder="🔎 Найти мод..." aria-label="Поиск модов">
+      <select class="filter" id="category" aria-label="Категория">
+        <option value="all">Все категории</option>
+        <option value="optimization">Оптимизация</option>
+        <option value="building">Строительство</option>
+        <option value="utility">Полезные</option>
+        <option value="graphics">Графика</option>
+      </select>
+      <select class="filter" id="sort" aria-label="Сортировка">
+        <option value="default">По умолчанию</option>
+        <option value="az">По названию</option>
+      </select>
+    </div>
+    <div class="mod-grid" id="modGrid"></div>
+  </div>
+</section>
+
+<section id="pubg">
+  <div class="container">
+    <div class="section-head reveal">
+      <small>PLAYER PROFILE</small>
+      <h2>PUBG MOBILE</h2>
+      <p>Мой игровой профиль. Добавляйся в друзья!</p>
+    </div>
+    <div class="pubg reveal">
+      <div>
+        <div class="tag">BATTLE ROYALE</div>
+        <h3>LET'S PLAY.</h3>
+        <p>Играю в PUBG Mobile. Если хочешь сыграть вместе — найди меня по игровому ID и отправь заявку в друзья.</p>
+      </div>
+      <div class="player-id">
+        <small>MY PLAYER ID</small>
+        <strong id="playerId">52390079200</strong>
+        <button class="btn id-copy" id="copyId">Скопировать ID</button>
+        <p class="pubg-note" id="copyStatus">Скопируй ID, открой PUBG Mobile и найди игрока через поиск друзей.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="container">
+    <div class="section-head reveal">
+      <small>WHAT'S INSIDE</small>
+      <h2>Возможности сайта</h2>
+      <p>Что уже доступно в DARK ZONE.</p>
+    </div>
+    <div class="news-grid">
+      <article class="news-card reveal">
+        <div class="news-icon">🔎</div>
+        <h3>Умный поиск</h3>
+        <p>Находи нужные моды по названию прямо в каталоге.</p>
+      </article>
+      <article class="news-card reveal">
+        <div class="news-icon">❤️</div>
+        <h3>Избранное</h3>
+        <p>Сохраняй любимые моды в своём браузере.</p>
+      </article>
+      <article class="news-card reveal">
+        <div class="news-icon">📱</div>
+        <h3>Mobile design</h3>
+        <p>Сайт адаптирован для телефонов и компьютеров.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section id="about">
-    <h1>О <span class="red">НАС</span></h1>
-
-    <div class="card">
-        <h2>Кто мы?</h2>
-        <p>
-            DARK ZONE — мой эксперимент
-            в мире веб-разработки.
-            Здесь я изучаю HTML, CSS и JavaScript.
-        </p>
+  <div class="container">
+    <div class="section-head reveal">
+      <small>ABOUT PROJECT</small>
+      <h2>О DARK ZONE</h2>
     </div>
+    <div class="about-box reveal">
+      <strong>DARK ZONE</strong> — игровой проект о Minecraft, PUBG Mobile и геймерской культуре.
+      Здесь собраны полезные дополнения, информация и мой игровой профиль.
+      <br><br>
+      Все моды предназначены для обычного игрового процесса.
+      Скачивай дополнения только из проверенных источников и проверяй совместимость с версией игры.
+      <br><br>
+      <strong>Created by Andriy.</strong>
+    </div>
+  </div>
 </section>
-
-<section id="projects">
-    <h1>МОИ <span class="red">ПРОЕКТЫ</span></h1>
-
-    <div class="card">
-        <h2>PROJECT 01</h2>
-        <p>Мой первый сайт через Termux.</p>
-    </div>
-
-    <div class="card">
-        <h2>PROJECT 02</h2>
-        <p>Новые идеи уже в разработке.</p>
-    </div>
-</section>
-
-<section id="contact">
-    <h1>КОНТАКТЫ</h1>
-
-    <div class="card">
-        <h2>Связь</h2>
-        <p>Раздел для будущих контактов.</p>
-    </div>
-</section>
+</main>
 
 <footer>
-    <p>© 2026 DARK ZONE</p>
-    <p>Created with Termux</p>
+  <div class="container footer-inner">
+    <div class="logo">DARK<span>ZONE</span></div>
+    <div>© 2026 DARK ZONE. Fan-made gaming project.</div>
+  </div>
 </footer>
 
-<script>
-function welcome() {
-    document.getElementById("message").textContent =
-        "Добро пожаловать в DARK ZONE!";
-}
-</script>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="close" id="closeModal" aria-label="Закрыть">×</button>
+    <div class="tag">MOD INFORMATION</div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDescription"></p>
+    <a class="btn" id="modLink" href="#" target="_blank" rel="noopener">Официальная страница ↗</a>
+  </div>
+</div>
 
+<script>
+const mods = [
+ {name:"Sodium",cat:"optimization",icon:"⚡",version:"Fabric",desc:"Оптимизация рендеринга Minecraft. Помогает улучшить производительность и плавность игры.",url:"https://modrinth.com/mod/sodium"},
+ {name:"Iris Shaders",cat:"graphics",icon:"🌌",version:"Fabric",desc:"Поддержка шейдеров для Minecraft. Позволяет использовать красивые визуальные эффекты.",url:"https://modrinth.com/mod/iris"},
+ {name:"JEI",cat:"utility",icon:"📖",version:"Forge / NeoForge",desc:"Просмотр предметов и рецептов прямо в игре. Полезный инструмент для выживания.",url:"https://modrinth.com/mod/jei"},
+ {name:"Litematica",cat:"building",icon:"🏗️",version:"Fabric",desc:"Инструмент для работы со схемами построек и планирования строительства.",url:"https://modrinth.com/mod/litematica"},
+ {name:"Mod Menu",cat:"utility",icon:"📋",version:"Fabric",desc:"Удобное меню для просмотра установленных модов и их информации.",url:"https://modrinth.com/mod/modmenu"},
+ {name:"FerriteCore",cat:"optimization",icon:"🧩",version:"Разные загрузчики",desc:"Мод оптимизации использования памяти в Minecraft.",url:"https://modrinth.com/mod/ferrite-core"}
+];
+
+const grid=document.getElementById("modGrid");
+const search=document.getElementById("search");
+const category=document.getElementById("category");
+const sort=document.getElementById("sort");
+let favorites=JSON.parse(localStorage.getItem("darkzone-favs")||"[]");
+
+function renderMods(){
+ let list=mods.filter(m=>
+   m.name.toLowerCase().includes(search.value.toLowerCase()) &&
+   (category.value==="all"||m.cat===category.value)
+ );
+ if(sort.value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+ grid.innerHTML="";
+ if(!list.length){
+   grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другой запрос.</div>';
+   return;
+ }
+ list.forEach(m=>{
+   const index=mods.indexOf(m);
+   const card=document.createElement("article");
+   card.className="mod-card reveal";
+   card.innerHTML=`
+    <div class="mod-icon">${m.icon}</div>
+    <h3>${m.name}</h3>
+    <p>${m.desc}</p>
+    <div class="mod-meta"><span>${m.version}</span><span>MINECRAFT</span></div>
+    <div class="mod-actions">
+      <button class="details">Подробнее</button>
+      <button class="fav ${favorites.includes(m.name)?"active":""}" aria-label="Добавить в избранное">${favorites.includes(m.name)?"♥":"♡"}</button>
+    </div>`;
+   card.querySelector(".details").addEventListener("click",()=>openModal(m));
+   card.querySelector(".fav").addEventListener("click",()=>{
+     if(favorites.includes(m.name))favorites=favorites.filter(x=>x!==m.name);
+     else favorites.push(m.name);
+     localStorage.setItem("darkzone-favs",JSON.stringify(favorites));
+     renderMods();
+   });
+   grid.appendChild(card);
+ });
+ observeReveals();
+}
+
+function openModal(m){
+ document.getElementById("modalTitle").textContent=m.name;
+ document.getElementById("modalDescription").textContent=m.desc+" Загрузчик: "+m.version+". Перед установкой проверь совместимость с версией Minecraft.";
+ document.getElementById("modLink").href=m.url;
+ document.getElementById("modal").classList.add("open");
+}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("closeModal").addEventListener("click",closeModal);
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+search.addEventListener("input",renderMods);
+category.addEventListener("change",renderMods);
+sort.addEventListener("change",renderMods);
+
+document.getElementById("copyId").addEventListener("click",async()=>{
+ const status=document.getElementById("copyStatus");
+ try{
+   await navigator.clipboard.writeText("52390079200");
+   status.textContent="ID скопирован! Открой PUBG Mobile и найди игрока.";
+ }catch(e){
+   status.textContent="Твой ID: 52390079200 — выдели его и скопируй вручную.";
+ }
+});
+
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("open");
+});
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+ navLinks.classList.remove("open");
+}));
+
+let observer;
+function observeReveals(){
+ if(!("IntersectionObserver" in window)){
+   document.querySelectorAll(".reveal").forEach(el=>el.classList.add("show"));
+   return;
+ }
+ if(observer)observer.disconnect();
+ observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+     if(entry.isIntersecting){
+       entry.target.classList.add("show");
+       observer.unobserve(entry.target);
+     }
+   });
+ },{threshold:.12});
+ document.querySelectorAll(".reveal:not(.show)").forEach(el=>observer.observe(el));
+}
+renderMods();
+observeReveals();
+</script>
 </body>
 </html>
 
