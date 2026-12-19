@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK ZONE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid red;
+}
+
+.logo {
+    color: #ff2020;
+    font-size: 28px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: red;
+}
+
+section {
+    padding: 65px 20px;
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+}
+
+.hero {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.red {
+    color: #ff2020;
+}
+
+p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: red;
+    transform: translateY(-5px);
+}
+
+button {
+    background: #ed1717;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #a00000;
+    transform: scale(1.05);
+}
+
+footer {
+    background: #111;
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid #333;
+}
+
+#message {
+    margin-top: 15px;
+    color: #ff2020;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DARK ZONE</div>
+
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#about">О сайте</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contact">Контакты</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>WELCOME TO <span class="red">DARK ZONE</span></h1>
+    <p>Мой первый полноценный веб-проект.</p>
+    <p>Создан на Android с помощью Termux.</p>
+
+    <button onclick="welcome()">Войти на сайт</button>
+    <div id="message"></div>
+</section>
+
+<section id="about">
+    <h1>О <span class="red">НАС</span></h1>
+
+    <div class="card">
+        <h2>Кто мы?</h2>
+        <p>
+            DARK ZONE — мой эксперимент
+            в мире веб-разработки.
+            Здесь я изучаю HTML, CSS и JavaScript.
+        </p>
+    </div>
+</section>
+
+<section id="projects">
+    <h1>МОИ <span class="red">ПРОЕКТЫ</span></h1>
+
+    <div class="card">
+        <h2>PROJECT 01</h2>
+        <p>Мой первый сайт через Termux.</p>
+    </div>
+
+    <div class="card">
+        <h2>PROJECT 02</h2>
+        <p>Новые идеи уже в разработке.</p>
+    </div>
+</section>
+
+<section id="contact">
+    <h1>КОНТАКТЫ</h1>
+
+    <div class="card">
+        <h2>Связь</h2>
+        <p>Раздел для будущих контактов.</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 DARK ZONE</p>
+    <p>Created with Termux</p>
+</footer>
+
+<script>
+function welcome() {
+    document.getElementById("message").textContent =
+        "Добро пожаловать в DARK ZONE!";
+}
+</script>
+
+</body>
+</html>
+
