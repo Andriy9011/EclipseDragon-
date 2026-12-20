@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="ECLIPSEDRAGON — Gaming Portal">
+<title>ECLIPSEDRAGON — Gaming Portal</title>
+
+<style>
+:root{
+ --red:#ff263f;
+ --red2:#a90024;
+ --bg:#09090b;
+ --panel:#121216;
+ --card:#17171d;
+ --line:#292930;
+ --muted:#9999a4;
+ --white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
+}
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1150px,90%);margin:auto}
+
+/* HEADER */
+
+header{
+ position:fixed;
+ top:0;left:0;width:100%;
+ z-index:100;
+ background:#09090bf2;
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--line);
+}
+
+.nav{
+ height:75px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.logo{
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:2px;
+ white-space:nowrap;
+}
+.logo span{color:var(--red)}
+
+.nav-links{
+ display:flex;
+ gap:25px;
+ align-items:center;
+}
+.nav-links a{
+ color:#aaa;
+ font-size:14px;
+ transition:.2s;
+}
+.nav-links a:hover{color:var(--red)}
+
+.menu-btn{
+ display:none;
+ background:none;
+ border:0;
+ color:white;
+ font-size:27px;
+}
+
+/* HERO */
+
+.hero{
+ min-height:710px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ padding:140px 0 110px;
+ background:
+ radial-gradient(ellipse at 78% 45%,#8c102c40,transparent 45%),
+ linear-gradient(120deg,#09090b,#16090e 65%,#09090b);
+}
+
+.hero-content{
+ position:relative;
+ z-index:3;
+ max-width:700px;
+}
+
+.dragon{
+ font-size:55px;
+ margin-bottom:18px;
+ display:inline-block;
+ filter:drop-shadow(0 0 15px var(--red));
+ animation:float 3s ease-in-out infinite;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:440px;height:440px;
+ right:8%;top:17%;
+ border-radius:50%;
+ border:2px solid #ff263f88;
+ box-shadow:0 0 35px #ff263f55,
+ 0 0 110px #ff263f22,
+ inset 0 0 45px #ff263f22;
+ animation:orbit 20s linear infinite;
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ width:350px;height:350px;
+ right:12%;top:23%;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,
+ #ff6877,#a90024 48%,#18030c 78%);
+ box-shadow:0 0 100px #ff174455;
+ opacity:.8;
+}
+
+.tag{
+ color:var(--red);
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:4px;
+ margin-bottom:20px;
+}
+
+h1{
+ font-size:clamp(48px,8vw,95px);
+ font-weight:900;
+ line-height:.96;
+ letter-spacing:-4px;
+}
+h1 span{
+ color:var(--red);
+ text-shadow:0 0 30px #ff263f66;
+}
+
+.hero p{
+ max-width:530px;
+ color:#aaa;
+ line-height:1.8;
+ margin:25px 0 30px;
+ font-size:16px;
+}
+
+.buttons{display:flex;flex-wrap:wrap;gap:12px}
+
+.btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ padding:14px 22px;
+ border:1px solid var(--red);
+ border-radius:5px;
+ background:var(--red);
+ color:white;
+ font-weight:bold;
+ transition:.25s;
+}
+.btn:hover{
+ transform:translateY(-3px);
+ background:transparent;
+ box-shadow:0 0 25px #ff263f44;
+}
+.btn.secondary{background:transparent}
+.btn.secondary:hover{background:var(--red)}
+
+/* GENERAL */
+
+section{padding:90px 0}
+
+.section-head{margin-bottom:35px}
+.section-head small{
+ color:var(--red);
+ font-weight:bold;
+ letter-spacing:3px;
+}
+.section-head h2{
+ font-size:36px;
+ margin-top:12px;
+}
+.section-head p{
+ color:var(--muted);
+ line-height:1.7;
+ margin-top:10px;
+}
+
+/* STATS */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+ margin-top:-35px;
+ position:relative;
+ z-index:5;
+}
+
+.stat{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:9px;
+ text-align:center;
+ padding:27px;
+ transition:.25s;
+}
+.stat:hover{border-color:var(--red)}
+.stat strong{
+ display:block;
+ color:var(--red);
+ font-size:32px;
+ margin-bottom:8px;
+}
+.stat span{color:var(--muted);font-size:13px}
+
+/* GAMES */
+
+.game-grid,.news-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.game-card,.news-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:10px;
+ overflow:hidden;
+ transition:.3s;
+}
+
+.game-card:hover,.news-card:hover{
+ transform:translateY(-7px);
+ border-color:var(--red);
+ box-shadow:0 15px 40px #ff263f16;
+}
+
+.game-art{
+ height:190px;
+ display:grid;
+ place-items:center;
+ font-size:65px;
+ background:radial-gradient(circle,#641329,#151015 70%);
+}
+.game-card:nth-child(2) .game-art{
+ background:radial-gradient(circle,#364052,#10121a 70%);
+}
+.game-card:nth-child(3) .game-art{
+ background:radial-gradient(circle,#393939,#111 70%);
+}
+
+.game-info{padding:23px}
+.game-info h3{font-size:22px;margin-bottom:12px}
+.game-info p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+ min-height:48px;
+}
+.game-info .btn{margin-top:20px}
+
+/* MODS */
+
+.toolbar{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:25px;
+}
+
+.search,.filter{
+ background:var(--panel);
+ border:1px solid #38383f;
+ border-radius:6px;
+ color:white;
+ padding:14px;
+ outline:none;
+}
+.search{flex:1;min-width:190px}
+.search:focus,.filter:focus{border-color:var(--red)}
+.search::placeholder{color:#777}
+.filter{cursor:pointer}
+.filter option{background:#17171d}
+
+.mod-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+
+.mod-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:23px;
+ transition:.3s;
+ position:relative;
+ overflow:hidden;
+}
+.mod-card:before{
+ content:"";
+ position:absolute;
+ top:0;left:0;
+ height:2px;width:0;
+ background:var(--red);
+ transition:.3s;
+}
+.mod-card:hover:before{width:100%}
+.mod-card:hover{
+ transform:translateY(-5px);
+ border-color:#783040;
+ box-shadow:0 12px 30px #ff263f12;
+}
+.mod-icon{
+ width:55px;height:55px;
+ display:grid;
+ place-items:center;
+ background:#35101b;
+ color:var(--red);
+ border-radius:10px;
+ font-size:26px;
+ margin-bottom:18px;
+}
+.mod-card h3{font-size:20px;margin-bottom:10px}
+.mod-card p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+ min-height:70px;
+}
+.mod-meta{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ color:#888;
+ font-size:12px;
+ margin:18px 0;
+}
+.mod-actions{display:flex;gap:9px}
+.mod-actions button{
+ flex:1;
+ padding:11px;
+ border-radius:5px;
+ border:1px solid #414149;
+ background:#202026;
+ color:white;
+ transition:.2s;
+}
+.mod-actions button:hover{
+ border-color:var(--red);
+ color:var(--red);
+}
+.mod-actions .details{
+ background:var(--red);
+ border-color:var(--red);
+}
+.mod-actions .details:hover{background:transparent}
+.mod-actions .fav{flex:0 0 48px;font-size:19px}
+.mod-actions .fav.active{color:var(--red);border-color:var(--red)}
+.empty{
+ grid-column:1/-1;
+ padding:40px;
+ text-align:center;
+ color:var(--muted);
+ background:var(--panel);
+ border-radius:8px;
+}
+
+/* PUBG */
+
+.pubg{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:30px;
+ align-items:center;
+ padding:38px;
+ border:1px solid #692236;
+ border-radius:12px;
+ background:
+ radial-gradient(ellipse at 85% 30%,#8d153b35,transparent 50%),
+ #151116;
+}
+.pubg h3{font-size:35px;margin:15px 0}
+.pubg p{color:#aaa;line-height:1.8}
+.player-id{
+ background:#09090b;
+ border:1px solid #42303a;
+ border-radius:9px;
+ padding:23px;
+}
+.player-id small{color:#999;letter-spacing:2px}
+.player-id strong{
+ display:block;
+ font-size:27px;
+ letter-spacing:2px;
+ margin:13px 0;
+}
+.id-copy{width:100%;margin-top:8px}
+.pubg-note{font-size:12px;margin-top:13px}
+
+/* FEATURES */
+
+.news-card{padding:26px}
+.news-icon{font-size:32px;margin-bottom:18px}
+.news-card h3{margin-bottom:12px}
+.news-card p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+}
+
+/* ABOUT */
+
+.about-box{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:32px;
+ color:#aaa;
+ line-height:1.9;
+}
+.about-box strong{color:white}
+
+/* FOOTER */
+
+footer{
+ border-top:1px solid var(--line);
+ padding:35px 0;
+ color:#888;
+}
+.footer-inner{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
+}
+.footer-links{display:flex;gap:18px;font-size:13px}
+.footer-links a:hover{color:var(--red)}
+footer span{color:var(--red)}
+
+/* MODAL */
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:200;
+ padding:20px;
+ align-items:center;
+ justify-content:center;
+ background:#000d;
+ backdrop-filter:blur(5px);
+}
+.modal.open{display:flex}
+.modal-box{
+ width:min(500px,100%);
+ background:#17171d;
+ border:1px solid #753044;
+ border-radius:12px;
+ padding:30px;
+ position:relative;
+ box-shadow:0 0 50px #ff263f22;
+ animation:pop .25s ease;
+}
+.modal-box h3{font-size:27px;margin:18px 0}
+.modal-box p{color:#aaa;line-height:1.8;margin-bottom:23px}
+.close{
+ position:absolute;
+ top:12px;right:16px;
+ background:none;border:0;
+ color:#aaa;font-size:28px;
+}
+
+/* TOAST */
+
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translate(-50%,20px);
+ opacity:0;
+ pointer-events:none;
+ background:#202026;
+ border:1px solid var(--red);
+ border-radius:7px;
+ padding:14px 22px;
+ color:white;
+ z-index:300;
+ transition:.3s;
+ box-shadow:0 5px 25px #0008;
+}
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+/* VISIBILITY FIX */
+
+.reveal,.reveal.show{
+ opacity:1!important;
+ transform:none!important;
+ visibility:visible!important;
+}
+
+/* ANIMATIONS */
+
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-10px)}
+}
+@keyframes pop{
+ from{transform:scale(.94);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+
+/* MOBILE */
+
+@media(max-width:750px){
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:75px;left:0;
+  width:100%;
+  padding:25px;
+  background:#101014;
+  border-bottom:1px solid var(--line);
+  flex-direction:column;
+  gap:23px;
+ }
+ .nav-links.open{display:flex}
+ .hero{min-height:630px}
+ .hero:before{right:-220px;top:22%;width:390px;height:390px}
+ .hero:after{right:-180px;top:27%;width:320px;height:320px}
+ .hero-content{max-width:100%}
+ h1{font-size:55px;letter-spacing:-3px}
+ .hero p{font-size:14px}
+ .stats{grid-template-columns:1fr;margin-top:20px}
+ .game-grid,.mod-grid,.news-grid{grid-template-columns:1fr}
+ .pubg{grid-template-columns:1fr;padding:23px}
+ .player-id strong{font-size:22px}
+ section{padding:70px 0}
+ .section-head h2{font-size:30px}
+ .footer-inner{flex-direction:column;align-items:flex-start}
+ .buttons{gap:10px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="#home">ECLIPSE<span>DRAGON</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Главная</a>
+   <a href="#games">Игры</a>
+   <a href="#mods">Моды</a>
+   <a href="#pubg">PUBG</a>
+   <a href="#news">Возможности</a>
+   <a href="#about">О проекте</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+ <div class="container hero-content">
+  <div class="dragon">🐉</div>
+  <div class="tag">WELCOME TO ECLIPSEDRAGON</div>
+  <h1>RISE FROM<br><span>THE SHADOW.</span></h1>
+  <p>
+   Не просто игровой сайт. Это пространство для тех,
+   кто живёт играми, любит Minecraft, PUBG Mobile
+   и постоянно ищет что-то новое.
+  </p>
+  <div class="buttons">
+   <a class="btn" href="#games">Исследовать сайт →</a>
+   <a class="btn secondary" href="#pubg">Мой PUBG</a>
+  </div>
+ </div>
+</section>
+
+<div class="container stats">
+ <div class="stat"><strong>02</strong><span>Игровых направления</span></div>
+ <div class="stat"><strong>24/7</strong><span>Игровая атмосфера</span></div>
+ <div class="stat"><strong>V3</strong><span>Версия портала</span></div>
+</div>
+
+<section id="games">
+ <div class="container">
+  <div class="section-head">
+   <small>ENTER THE WORLD</small>
+   <h2>Игровой мир</h2>
+   <p>Выбирай направление и исследуй его.</p>
+  </div>
+
+  <div class="game-grid">
+   <article class="game-card">
+    <div class="game-art">⛏️</div>
+    <div class="game-info">
+     <h3>Minecraft</h3>
+     <p>Моды, оптимизация, схемы построек и полезные инструменты.</p>
+     <a class="btn" href="#mods">Открыть каталог</a>
+    </div>
+   </article>
+
+   <article class="game-card">
+    <div class="game-art">🎯</div>
+    <div class="game-info">
+     <h3>PUBG Mobile</h3>
+     <p>Мой игровой профиль. Добавляйся в друзья и заходи играть.</p>
+     <a class="btn" href="#pubg">Мой профиль</a>
+    </div>
+   </article>
+
+   <article class="game-card">
+    <div class="game-art">🐉</div>
+    <div class="game-info">
+     <h3>Coming Soon</h3>
+     <p>Новые игровые направления появятся в следующих обновлениях.</p>
+     <a class="btn" href="#about">О проекте</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="mods">
+ <div class="container">
+  <div class="section-head">
+   <small>DRAGON COLLECTION</small>
+   <h2>Каталог дополнений</h2>
+   <p>Ищи нужные инструменты и сохраняй их в избранное.</p>
+  </div>
+
+  <div class="toolbar">
+   <input class="search" id="search" placeholder="🔎 Найти дополнение..." aria-label="Поиск">
+
+   <select class="filter" id="category" aria-label="Категория">
+    <option value="all">Все категории</option>
+    <option value="optimization">Оптимизация</option>
+    <option value="building">Строительство</option>
+    <option value="utility">Полезные</option>
+    <option value="graphics">Графика</option>
+   </select>
+
+   <select class="filter" id="sort" aria-label="Сортировка">
+    <option value="default">По умолчанию</option>
+    <option value="az">По названию</option>
+    <option value="fav">Избранное</option>
+   </select>
+  </div>
+
+  <div class="mod-grid" id="modGrid">
+   <div class="empty">Загрузка дополнений...</div>
+  </div>
+ </div>
+</section>
+
+<section id="pubg">
+ <div class="container">
+  <div class="section-head">
+   <small>DRAGON PLAYER PROFILE</small>
+   <h2>PUBG MOBILE</h2>
+   <p>Мой игровой профиль. Добавляйся в друзья!</p>
+  </div>
+
+  <div class="pubg">
+   <div>
+    <div class="tag">BATTLE ROYALE</div>
+    <h3>LET'S PLAY.</h3>
+    <p>
+     Играю в PUBG Mobile. Если хочешь сыграть вместе —
+     найди меня по игровому ID и отправь заявку в друзья.
+    </p>
+   </div>
+
+   <div class="player-id">
+    <small>MY PLAYER ID</small>
+    <strong id="playerId">52390079200</strong>
+    <button class="btn id-copy" id="copyId">Скопировать ID</button>
+    <p class="pubg-note" id="copyStatus">
+     Открой PUBG Mobile и найди игрока через поиск друзей.
+    </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="news">
+ <div class="container">
+  <div class="section-head">
+   <small>DRAGON FEATURES</small>
+   <h2>Возможности портала</h2>
+   <p>Инструменты, которые делают сайт удобнее.</p>
+  </div>
+
+  <div class="news-grid">
+   <article class="news-card">
+    <div class="news-icon">🔎</div>
+    <h3>Умный поиск</h3>
+    <p>Находи дополнения по названию и категории.</p>
+   </article>
+
+   <article class="news-card">
+    <div class="news-icon">❤️</div>
+    <h3>Избранное</h3>
+    <p>Сохраняй любимые дополнения прямо в браузере.</p>
+   </article>
+
+   <article class="news-card">
+    <div class="news-icon">⚡</div>
+    <h3>Быстрый доступ</h3>
+    <p>Переходи на официальные страницы дополнений.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container">
+  <div class="section-head">
+   <small>ABOUT THE DRAGON</small>
+   <h2>О ECLIPSEDRAGON</h2>
+  </div>
+
+  <div class="about-box">
+   <strong>ECLIPSEDRAGON</strong> — игровой проект,
+   посвящённый Minecraft, PUBG Mobile и игровой культуре.
+   <br><br>
+   Здесь можно найти полезные дополнения, инструменты,
+   информацию и мой игровой профиль.
+   <br><br>
+   Все материалы предназначены для обычного игрового процесса.
+   Проверяй совместимость дополнений с версией игры
+   и скачивай файлы из проверенных источников.
+   <br><br>
+   <strong>Created by Andriy.</strong>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <div class="logo">ECLIPSE<span>DRAGON</span></div>
+  <div class="footer-links">
+   <a href="#home">Главная</a>
+   <a href="#mods">Моды</a>
+   <a href="#pubg">PUBG</a>
+  </div>
+  <div>© 2026 ECLIPSEDRAGON</div>
+ </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+ <div class="modal-box">
+  <button class="close" id="closeModal" aria-label="Закрыть">×</button>
+  <div class="tag">DRAGON INFORMATION</div>
+  <h3 id="modalTitle"></h3>
+  <p id="modalDescription"></p>
+  <a class="btn" id="modLink" href="#" target="_blank" rel="noopener">Открыть страницу ↗</a>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* MOD DATABASE */
+
+const mods = [
+ {
+  name:"Sodium",
+  cat:"optimization",
+  icon:"⚡",
+  version:"Fabric",
+  desc:"Оптимизация рендеринга Minecraft. Помогает улучшить производительность и плавность игры.",
+  url:"https://modrinth.com/mod/sodium"
+ },
+ {
+  name:"Iris Shaders",
+  cat:"graphics",
+  icon:"🌌",
+  version:"Fabric",
+  desc:"Поддержка шейдеров и визуальных эффектов Minecraft.",
+  url:"https://modrinth.com/mod/iris"
+ },
+ {
+  name:"JEI",
+  cat:"utility",
+  icon:"📖",
+  version:"Forge / NeoForge",
+  desc:"Просмотр предметов и рецептов прямо в игре.",
+  url:"https://modrinth.com/mod/jei"
+ },
+ {
+  name:"Litematica",
+  cat:"building",
+  icon:"🏗️",
+  version:"Fabric",
+  desc:"Инструмент для работы со схемами построек и планирования строительства.",
+  url:"https://modrinth.com/mod/litematica"
+ },
+ {
+  name:"Mod Menu",
+  cat:"utility",
+  icon:"📋",
+  version:"Fabric",
+  desc:"Удобное меню для просмотра установленных модов.",
+  url:"https://modrinth.com/mod/modmenu"
+ },
+ {
+  name:"FerriteCore",
+  cat:"optimization",
+  icon:"🧩",
+  version:"Разные загрузчики",
+  desc:"Оптимизация использования оперативной памяти Minecraft.",
+  url:"https://modrinth.com/mod/ferrite-core"
+ },
+ {
+  name:"LinkenVisuals",
+  cat:"graphics",
+  icon:"🎨",
+  version:"Visuals",
+  desc:"Telegram-бот для поиска игровых визуалов.",
+  url:"https://t.me/LinkenVisuals_bot"
+ }
+];
+
+/* ELEMENTS */
+
+const grid = document.getElementById("modGrid");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const sort = document.getElementById("sort");
+const modal = document.getElementById("modal");
+
+let favorites = [];
+
+try {
+ const saved = JSON.parse(localStorage.getItem("eclipsedragon-favs") || "[]");
+ if (Array.isArray(saved)) favorites = saved;
+} catch(error) {
+ favorites = [];
+}
+
+/* TOAST */
+
+let toastTimer;
+
+function showToast(message) {
+ const toast = document.getElementById("toast");
+ toast.textContent = message;
+ toast.classList.add("show");
+
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(() => {
+  toast.classList.remove("show");
+ }, 2400);
+}
+
+/* FAVORITES */
+
+function saveFavorites() {
+ try {
+  localStorage.setItem("eclipsedragon-favs", JSON.stringify(favorites));
+ } catch(error) {
+  showToast("Не удалось сохранить избранное");
+ }
+}
+
+/* RENDER MODS */
+
+function renderMods() {
+ const query = search.value.toLowerCase().trim();
+
+ let list = mods.filter(mod =>
+  mod.name.toLowerCase().includes(query) &&
+  (category.value === "all" || mod.cat === category.value)
+ );
+
+ if (sort.value === "az") {
+  list.sort((a,b) => a.name.localeCompare(b.name));
+ }
+
+ if (sort.value === "fav") {
+  list = list.filter(mod => favorites.includes(mod.name));
+ }
+
+ grid.innerHTML = "";
+
+ if (list.length === 0) {
+  grid.innerHTML = '<div class="empty">Ничего не найдено.</div>';
+  return;
+ }
+
+ list.forEach(mod => {
+  const card = document.createElement("article");
+  card.className = "mod-card";
+
+  const icon = document.createElement("div");
+  icon.className = "mod-icon";
+  icon.textContent = mod.icon;
+
+  const title = document.createElement("h3");
+  title.textContent = mod.name;
+
+  const desc = document.createElement("p");
+  desc.textContent = mod.desc;
+
+  const me
