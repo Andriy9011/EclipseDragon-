@@ -3,300 +3,515 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>ECLIPSEDRAGON — V9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0d">
+<title>ECLIPSEDRAGON — Gaming Hub</title>
 <style>
 :root{
- --bg:#090909;--panel:#141414;--panel2:#1b1b1b;
- --red:#ff3030;--red-dark:#9e1010;--text:#f4f4f4;
- --muted:#999;--border:#2b2b2b;
+  --bg:#09090b;--panel:#131316;--panel2:#19191e;
+  --red:#e32636;--red2:#ff4655;--text:#f4f4f5;
+  --muted:#a1a1aa;--line:#29292f;--green:#57d69a;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,Helvetica,sans-serif;line-height:1.6}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-button{cursor:pointer}
-.container{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:100;background:rgba(9,9,9,.97);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+button{font:inherit}
+header{position:sticky;top:0;z-index:20;background:#09090bed;
+backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:13px 20px;display:flex;
+align-items:center;justify-content:space-between;gap:15px}
 .logo{font-size:21px;font-weight:900;letter-spacing:1px}
-.logo span,.red{color:var(--red)}
-.nav-links{display:flex;gap:19px;align-items:center}
-.nav-links a{font-size:12px;color:#ccc}
-.nav-links a:hover{color:var(--red)}
-.menu-btn{display:none;background:#171717;color:white;border:1px solid var(--border);border-radius:7px;padding:8px 12px;font-size:20px}
-.hero{min-height:510px;display:flex;align-items:center;background:radial-gradient(ellipse at 75% 40%,rgba(180,0,0,.25),transparent 45%),linear-gradient(120deg,#090909,#1b1010,#090909);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:350px;height:350px;border:1px solid #ff303022;right:7%;top:12%;transform:rotate(45deg);border-radius:40px;box-shadow:0 0 90px #ff000018}
-.hero-content{position:relative;z-index:2;padding:70px 0}
-.tag{font-size:11px;letter-spacing:3px;color:var(--red);font-weight:bold;margin-bottom:12px}
-.hero h1{font-size:clamp(43px,8vw,82px);line-height:1.02;font-weight:900}
-.hero h1 span{color:var(--red)}
-.hero p{max-width:570px;color:#aaa;margin:22px 0;font-size:15px}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-block;border:1px solid var(--red);padding:11px 18px;border-radius:7px;font-size:12px;font-weight:bold;background:transparent;color:white;transition:.2s}
-.btn:hover{transform:translateY(-2px);background:#351010}
-.btn.primary{background:var(--red);color:white}
-.btn.primary:hover{background:#d00000}
-.ticker{overflow:hidden;white-space:nowrap;background:#160b0b;border-bottom:1px solid #401414;padding:12px 0;font-size:12px;letter-spacing:2px;font-weight:bold}
-.ticker-track{display:inline-block;animation:scroll 25s linear infinite}
-.ticker span{color:var(--red);padding:0 25px}
-@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-section{padding:70px 0}
-.dark{background:#0e0e0e;border-block:1px solid var(--border)}
-.heading{margin-bottom:28px}
-.heading h2{font-size:clamp(27px,5vw,39px);line-height:1.2}
-.heading p{color:var(--muted);font-size:13px;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:linear-gradient(145deg,#191919,#111);border:1px solid var(--border);border-radius:11px;padding:21px;transition:.2s;min-width:0}
-.card:hover{border-color:#842323;transform:translateY(-3px)}
-.card-icon{font-size:30px;margin-bottom:10px}
-.card h3{font-size:18px;margin:4px 0 8px}
-.card p{font-size:13px;color:var(--muted);margin-bottom:15px}
-.small-label{font-size:10px;color:var(--red);letter-spacing:2px;font-weight:bold}
-.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.card-actions .btn{flex:1;text-align:center}
-.search{width:100%;padding:13px 15px;border:1px solid var(--border);background:#151515;color:white;border-radius:8px;margin-bottom:15px;outline:none}
-.search:focus{border-color:var(--red)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.filter{border:1px solid var(--border);background:#151515;color:#bbb;padding:8px 14px;border-radius:30px;font-size:12px}
-.filter.active,.filter:hover{background:var(--red);color:white;border-color:var(--red)}
-.fav{background:none;border:0;color:#888;font-size:20px;float:right}
-.fav.active{color:#ffcc45}
-.empty{display:none;color:#aaa;text-align:center;padding:20px;grid-column:1/-1}
-.profile{
- background:linear-gradient(125deg,#241010,#111 65%);
- border:1px solid #672020;border-radius:14px;padding:25px;
- display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;
-}
-.profile h3{font-size:26px}
-.profile .id{font-size:23px;font-weight:bold;letter-spacing:2px;color:white;word-break:break-all;margin:8px 0}
-.profile .muted{color:#aaa;font-size:13px}
-.profile-stat{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.stat{background:#ffffff0b;border:1px solid #ffffff15;padding:9px 13px;border-radius:7px;font-size:12px}
-.weapon{background:#151515;border:1px solid var(--border);border-left:3px solid var(--red);border-radius:9px;padding:20px;margin-bottom:14px}
-.weapon p{font-size:13px;color:#bbb;margin:5px 0}
-.weapon strong{color:white}
-.notice{background:#1b0d0d;border:1px solid #542020;border-radius:8px;padding:16px;font-size:13px;color:#ddd;margin-bottom:20px}
-.guide-list,.resource-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.guide,.resource{padding:17px;background:#151515;border:1px solid var(--border);border-radius:9px}
-.guide h3{font-size:16px;margin-bottom:5px}
-.guide p{font-size:13px;color:var(--muted)}
-.resource{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.resource span{font-size:13px;font-weight:bold}
-.resource a{font-size:12px;color:var(--red);font-weight:bold}
-.faq-item{border:1px solid var(--border);border-radius:8px;margin-bottom:10px;background:#131313;overflow:hidden}
-.faq-q{width:100%;border:0;background:transparent;color:white;padding:17px;text-align:left;display:flex;justify-content:space-between;align-items:center;font-weight:bold;gap:15px}
-.faq-q:hover{color:var(--red)}
-.faq-q .sign{color:var(--red);font-size:20px}
-.faq-a{display:none;padding:0 17px 17px;color:#aaa;font-size:13px}
-.faq-item.open .faq-a{display:block}
-.faq-item.open{border-color:#692020}
-.about-box{padding:28px;background:linear-gradient(120deg,#201010,#111);border:1px solid #512020;border-radius:12px}
-.update{border-left:2px solid var(--red);padding:2px 0 15px 17px;margin:15px 0}
-.update strong{font-size:14px}
-.update p{color:#999;font-size:13px}
-footer{text-align:center;padding:30px 0;border-top:1px solid var(--border);font-size:12px;color:#777}
-footer strong{color:var(--red)}
-.modal{display:none;position:fixed;inset:0;z-index:300;background:#000d;align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}
-.modal-box{position:relative;width:min(520px,100%);max-height:85vh;overflow:auto;background:#171717;border:1px solid #762020;border-radius:12px;padding:27px}
-.modal-box h2{font-size:23px;margin:5px 35px 12px 0}
-.modal-box p{color:#bbb;font-size:14px;white-space:pre-line}
-.close{position:absolute;right:14px;top:9px;background:none;border:0;color:white;font-size:27px}
-#toTop{display:none;position:fixed;bottom:20px;right:18px;z-index:90;width:43px;height:43px;border:1px solid var(--red);border-radius:9px;background:#1a0b0b;color:white;font-size:21px}
-#toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#202020;border:1px solid #555;padding:10px 17px;border-radius:8px;color:white;font-size:12px;z-index:500;display:none}
-footer .footer-logo{font-size:17px;font-weight:900;letter-spacing:1px;margin-bottom:5px}
-@media(max-width:850px){
- .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#101010;border-bottom:1px solid var(--border);padding:18px;flex-direction:column;align-items:flex-start}
- .nav-links.open{display:flex}
+.logo span{color:var(--red2)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{font-size:13px;color:#c8c8ce}
+nav a:hover{color:var(--red2)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);
+color:white;padding:7px 12px;border-radius:8px}
+.hero{min-height:490px;display:flex;align-items:center;
+background:radial-gradient(ellipse at 75% 40%,#5b101a55,transparent 55%),
+linear-gradient(120deg,#0b0b0d,#151014 60%,#0b0b0d);
+border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1180px;width:100%;margin:auto;padding:75px 22px}
+.eyebrow{color:var(--red2);font-weight:bold;letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(42px,8vw,82px);line-height:1.02;margin:18px 0}
+h1 span{color:var(--red2)}
+.hero p{max-width:600px;color:#c4c4ca;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{display:inline-block;padding:11px 18px;border-radius:9px;
+background:var(--red);color:white;font-weight:bold;border:1px solid var(--red)}
+.btn:hover{background:#bd1e2c}
+.btn.secondary{background:transparent;border-color:#555}
+.btn.secondary:hover{border-color:var(--red2);color:var(--red2)}
+.container{max-width:1180px;margin:auto;padding:65px 22px}
+.section-head{margin-bottom:26px}
+.section-head h2{font-size:30px;margin:0 0 7px}
+.section-head p{margin:0;color:var(--muted)}
+.red-line{width:55px;height:3px;background:var(--red);margin-top:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));
+border:1px solid var(--line);border-radius:15px;padding:20px;
+transition:.2s}
+.card:hover{border-color:#80303a;transform:translateY(-3px)}
+.card h3{margin:0 0 7px;font-size:20px}
+.card p{color:#b4b4bd;margin:7px 0}
+.tag{display:inline-block;font-size:11px;padding:4px 9px;
+border-radius:20px;background:#35151a;color:#ff8992;margin-bottom:12px}
+details{margin-top:13px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--red2);font-weight:bold;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";float:right}
+details[open] summary:after{content:"−"}
+.details-content{padding:12px 0 2px;color:#c8c8ce}
+.download{display:inline-block;margin:7px 7px 0 0;padding:8px 12px;
+border:1px solid #633039;border-radius:8px;color:#ff9ba3;font-size:13px}
+.download:hover{background:#35151a}
+.rule-list{padding-left:20px;color:#c9c9cf}
+.rule-list li{margin:8px 0}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.profile-id{font-size:27px;font-weight:bold;color:var(--red2);
+overflow-wrap:anywhere}
+.copy-btn{border:1px solid #71313a;background:#291116;color:white;
+padding:9px 13px;border-radius:8px;cursor:pointer;margin-top:10px}
+.copy-btn:hover{background:#481820}
+.notice{border-left:3px solid var(--red);background:#191216;
+padding:14px 17px;border-radius:0 9px 9px 0;color:#d4c7ca}
+.checklist label{display:block;padding:7px 0;color:#c8c8ce}
+.checklist input{accent-color:var(--red);margin-right:8px}
+.timeline{border-left:2px solid #64212b;padding-left:20px}
+.timeline-item{margin:0 0 20px;position:relative}
+.timeline-item:before{content:"";position:absolute;left:-26px;top:8px;
+width:10px;height:10px;border-radius:50%;background:var(--red)}
+footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;
+color:var(--muted);background:#080809}
+footer strong{color:var(--red2)}
+.top{position:fixed;right:18px;bottom:18px;background:var(--red);
+color:white;border:0;border-radius:50%;width:45px;height:45px;
+font-size:20px;cursor:pointer;box-shadow:0 5px 25px #0008}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:760px){
+ nav{display:none;position:absolute;top:60px;left:0;right:0;
+ background:#101014;padding:18px;flex-direction:column;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}
  .menu-btn{display:block}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:560px){
- .grid,.guide-list,.resource-list{grid-template-columns:1fr}
  .profile{grid-template-columns:1fr}
- .hero{min-height:440px}
- section{padding:53px 0}
+ .hero{min-height:420px}
+ .container{padding:48px 17px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="container nav">
-  <a class="logo" href="#home">ECLIPSE<span>DRAGON</span></a>
-  <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
-  <nav class="nav-links" id="navLinks">
-   <a href="#home">Главная</a>
-   <a href="#games">Игры</a>
-   <a href="#mods">Моды</a>
-   <a href="#profile">Мой PUBG</a>
-   <a href="#arsenal">Арсенал</a>
-   <a href="#guides">Гайды</a>
-   <a href="#faq">FAQ</a>
-   <a href="#about">О проекте</a>
-  </nav>
- </div>
+  <div class="nav">
+    <a class="logo" href="#home">ECLIPSE<span>DRAGON</span></a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <nav id="nav">
+      <a href="#games">Игры</a>
+      <a href="#minecraft">Minecraft</a>
+      <a href="#pubg">PUBG TDM</a>
+      <a href="#rules">Правила</a>
+      <a href="#profile">Профиль</a>
+      <a href="#about">О проекте</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 <section class="hero" id="home">
- <div class="container hero-content">
-  <div class="tag">GAMING • MODS • COMMUNITY</div>
-  <h1>ECLIPSE<br><span>DRAGON</span></h1>
-  <p>Твой игровой портал. Minecraft-моды, PUBG Mobile, TDM, полезные гайды и игровые материалы в одном месте.</p>
-  <div class="actions">
-   <a class="btn primary" href="#mods">Каталог модов</a>
-   <a class="btn" href="#profile">Мой профиль PUBG</a>
-  </div>
- </div>
-</section>
-
-<div class="ticker">
- <div class="ticker-track">
-  <span>✦ MINECRAFT MODS</span> ECLIPSEDRAGON
-  <span>✦ PUBG MOBILE TDM</span> GAMING COMMUNITY
-  <span>✦ MINECRAFT MODS</span> ECLIPSEDRAGON
-  <span>✦ PUBG MOBILE TDM</span> GAMING COMMUNITY
- </div>
-</div>
-
-<section id="games">
- <div class="container">
-  <div class="heading"><div class="tag">OUR GAMES</div><h2>Игровой раздел</h2><p>Выбирай направление.</p></div>
-  <div class="grid">
-   <article class="card"><div class="card-icon">⛏️</div><div class="small-label">SANDBOX</div><h3>Minecraft</h3><p>Моды, оптимизация, схемы построек и визуальные дополнения.</p><a class="btn primary" href="#mods">Открыть</a></article>
-   <article class="card"><div class="card-icon">🎯</div><div class="small-label">BATTLE ROYALE</div><h3>PUBG Mobile</h3><p>Твой профиль, TDM, разрешённое оружие и настройки.</p><a class="btn primary" href="#profile">Открыть</a></article>
-   <article class="card"><div class="card-icon">🔒</div><div class="small-label">COMING SOON</div><h3>Другие игры</h3><p>Новые разделы появятся в следующих обновлениях проекта.</p><span class="btn">Скоро</span></article>
-  </div>
- </div>
-</section>
-
-<section class="dark" id="profile">
- <div class="container">
-  <div class="heading"><div class="tag">PLAYER PROFILE</div><h2>Моя карточка PUBG</h2><p>Игровой профиль владельца ECLIPSEDRAGON.</p></div>
-  <div class="profile">
-   <div>
-    <div class="tag">PUBG MOBILE PLAYER</div>
-    <h3>ANDRIY<span class="red">9011</span></h3>
-    <p class="muted">Игрок • TDM • Gaming</p>
-    <div class="profile-stat">
-     <div class="stat">🎮 PUBG Mobile</div>
-     <div class="stat">🎯 TDM</div>
-     <div class="stat">🐉 ECLIPSEDRAGON</div>
+  <div class="hero-inner">
+    <div class="eyebrow">GAMING • MODS • COMMUNITY</div>
+    <h1>ECLIPSE<span>DRAGON</span></h1>
+    <p>Игровой проект с модами Minecraft, материалами по PUBG Mobile,
+    TDM-правилами и полезными ресурсами.</p>
+    <div class="actions">
+      <a class="btn" href="#minecraft">Открыть моды</a>
+      <a class="btn secondary" href="#pubg">Перейти к PUBG</a>
     </div>
-   </div>
-   <div>
-    <div class="small-label">PLAYER ID</div>
-    <div class="id" id="playerId">52390079200</div>
-    <button class="btn primary" id="copyId">Копировать ID</button>
-    <p class="muted" style="margin-top:12px">ID для поиска игрового профиля.</p>
-   </div>
   </div>
- </div>
 </section>
 
-<section class="dark" id="mods">
- <div class="container">
-  <div class="heading"><div class="tag">MINECRAFT MODS</div><h2>Каталог модов</h2><p>Избранное сохраняется на этом устройстве.</p></div>
-  <input class="search" id="modSearch" placeholder="🔎 Поиск модов..." type="search">
-  <div class="filters">
-   <button class="filter active" data-filter="all">Все</button>
-   <button class="filter" data-filter="optimization">Оптимизация</button>
-   <button class="filter" data-filter="graphics">Графика</button>
-   <button class="filter" data-filter="utility">Полезные</button>
-   <button class="filter" data-filter="visual">Визуалы</button>
-   <button class="filter" data-filter="favorites">Избранное ★</button>
+<section class="container" id="games">
+  <div class="section-head">
+    <h2>Игровой центр</h2>
+    <p>Выбирай игру и переходи к нужному разделу.</p>
+    <div class="red-line"></div>
   </div>
-  <div class="grid" id="modGrid">
-   <article class="card mod-card" data-category="optimization" data-name="sodium">
-    <button class="fav" data-fav="sodium" aria-label="В избранное">☆</button><div class="card-icon">⚡</div><div class="small-label">OPTIMIZATION</div><h3>Sodium</h3><p>Оптимизация рендеринга Minecraft и повышение производительности.</p>
-    <button class="btn details" data-title="Sodium" data-info="Sodium — мод оптимизации графического рендеринга Minecraft. Может повысить FPS и улучшить плавность игры. Совместимость зависит от версии.">Подробнее</button>
-   </article>
-   <article class="card mod-card" data-category="graphics" data-name="iris shaders">
-    <button class="fav" data-fav="iris" aria-label="В избранное">☆</button><div class="card-icon">🌅</div><div class="small-label">GRAPHICS</div><h3>Iris Shaders</h3><p>Поддержка шейдеров и изменение визуального стиля мира.</p>
-    <button class="btn details" data-title="Iris Shaders" data-info="Iris позволяет использовать совместимые шейдеры в Minecraft. Для работы может потребоваться Sodium. Производительность зависит от устройства и шейдера.">Подробнее</button>
-   </article>
-   <article class="card mod-card" data-category="utility" data-name="jei">
-    <button class="fav" data-fav="jei" aria-label="В избранное">☆</button><div class="card-icon">📚</div><div class="small-label">UTILITY</div><h3>JEI</h3><p>Просмотр предметов и рецептов крафта прямо в игре.</p>
-    <button class="btn details" data-title="JEI" data-info="Just Enough Items помогает находить предметы и смотреть рецепты их создания. Особенно полезен в сборках с большим количеством модов.">Подробнее</button>
-   </article>
-   <article class="card mod-card" data-category="utility" data-name="litematica">
-    <button class="fav" data-fav="litematica" aria-label="В избранное">☆</button><div class="card-icon">🏗️</div><div class="small-label">BUILDING</div><h3>Litematica</h3><p>Схемы построек и планирование строительства.</p>
-    <button class="btn details" data-title="Litematica" data-info="Litematica позволяет загружать схемы построек и использовать их как визуальный план при строительстве. Проверяй совместимость и зависимости.">Подробнее</button>
-   </article>
-   <article class="card mod-card" data-category="utility" data-name="mod menu">
-    <button class="fav" data-fav="modmenu" aria-label="В избранное">☆</button><div class="card-icon">🧩</div><div class="small-label">UTILITY</div><h3>Mod Menu</h3><p>Список установленных модификаций в меню игры.</p>
-    <button class="btn details" data-title="Mod Menu" data-info="Mod Menu добавляет меню со списком установленных модов. Часто используется в сборках Fabric.">Подробнее</button>
-   </article>
-   <article class="card mod-card" data-category="optimization" data-name="ferritecore">
-    <button class="fav" data-fav="ferritecore" aria-label="В избранное">☆</button><div class="card-icon">🧠</div><div class="small-label">OPTIMIZATION</div><h3>FerriteCore</h3><p>Оптимизация использования оперативной памяти Minecraft.</p>
-    <button class="btn details" data-title="FerriteCore" data-info="FerriteCore оптимизирует использование памяти некоторыми игровыми объектами. Эффект зависит от сборки и версии Minecraft.">Подробнее</button>
-   </article>
-   <article class="card mod-card" data-category="visual" data-name="linkenvisuals">
-    <button class="fav" data-fav="linken" aria-label="В избранное">☆</button><div class="card-icon">🎨</div><div class="small-label">VISUALS</div><h3>LinkenVisuals</h3><p>Переход к Telegram-боту с визуальными материалами.</p>
-    <a class="btn primary" href="https://t.me/LinkenVisuals_bot" target="_blank" rel="noopener">Открыть бота ↗</a>
-   </article>
-  </div>
-  <div class="empty" id="emptyMods">Ничего не найдено.</div>
- </div>
-</section>
-
-<section id="arsenal">
- <div class="container">
-  <div class="heading"><div class="tag">TDM ARSENAL</div><h2>Арсенал ECLIPSEDRAGON</h2><p>Оружие, разрешённое правилами нашего TDM.</p></div>
-  <div class="notice"><strong>Правило сообщества:</strong> M416, Glock и Skorpion. Это локальное правило ECLIPSEDRAGON, а не официальное правило PUBG Mobile.</div>
   <div class="grid">
-   <article class="card"><div class="card-icon">🔫</div><div class="small-label">ASSAULT RIFLE</div><h3>M416</h3><p>Основное оружие нашего TDM.</p><button class="btn primary details" data-title="M416 — комплектация" data-info="ПРИЦЕЛ: коллиматор или 3x.\nДУЛО: компенсатор.\nРУКОЯТКА: лазерный прицел.\nМАГАЗИН: быстросъёмный увеличенный.\nПРИКЛАД: тактический приклад.">Подробнее</button></article>
-   <article class="card"><div class="card-icon">🔫</div><div class="small-label">PISTOL</div><h3>Glock</h3><p>Один из разрешённых пистолетов.</p><button class="btn primary details" data-title="Glock — комплектация" data-info="ДУЛО: глушитель.\nПРИЦЕЛ: коллиматор.\nДОПОЛНЕНИЕ: лазерный прицел.\nДоступность обвесов зависит от версии игры и режима.">Подробнее</button></article>
-   <article class="card"><div class="card-icon">🔫</div><div class="small-label">PISTOL</div><h3>Skorpion</h3><p>Второй разрешённый пистолет.</p><button class="btn primary details" data-title="Skorpion — комплектация" data-info="Комплектация пока уточняется. Не добавляем неподтверждённые обвесы. Здесь можно будет разместить проверенную информацию после уточнения.">Подробнее</button></article>
+    <a class="card" href="#minecraft">
+      <span class="tag">MODS</span>
+      <h3>⛏ Minecraft</h3>
+      <p>Моды, оптимизация, схематики и визуальные дополнения.</p>
+    </a>
+    <a class="card" href="#pubg">
+      <span class="tag">TDM</span>
+      <h3>🎯 PUBG Mobile</h3>
+      <p>Профиль, арсенал и правила нашего TDM-формата.</p>
+    </a>
+    <div class="card">
+      <span class="tag">COMING SOON</span>
+      <h3>🚀 Новые проекты</h3>
+      <p>Новые игры и разделы появятся в следующих обновлениях.</p>
+    </div>
   </div>
- </div>
 </section>
 
-<section class="dark" id="guides">
- <div class="container">
-  <div class="heading"><div class="tag">KNOWLEDGE BASE</div><h2>Гайды</h2><p>Полезные материалы проекта.</p></div>
-  <div class="guide-list">
-   <div class="guide"><h3>⚡ Оптимизация Minecraft</h3><p>Подбор графических настроек и оптимизационных модов под устройство.</p></div>
-   <div class="guide"><h3>🧩 Установка модов</h3><p>Проверяй версию игры, загрузчик и зависимости модификаций.</p></div>
-   <div class="guide"><h3>🎯 PUBG Mobile TDM</h3><p>Правила нашего сообщества и список разрешённого оружия.</p></div>
-   <div class="guide"><h3>⚙️ Настройки управления</h3><p>Подбирай управление и чувствительность под собственный стиль игры.</p></div>
+<section class="container" id="minecraft">
+  <div class="section-head">
+    <h2>Minecraft — каталог модов</h2>
+    <p>Нажми «Подробнее», чтобы открыть описание и перейти на страницу скачивания.</p>
+    <div class="red-line"></div>
   </div>
- </div>
+
+  <div class="grid">
+    <article class="card">
+      <span class="tag">PERFORMANCE</span>
+      <h3>Sodium</h3>
+      <p>Оптимизация графики и повышение производительности Minecraft.</p>
+      <details>
+        <summary>Подробнее и скачать</summary>
+        <div class="details-content">
+          Мод для оптимизации рендеринга. Может помочь улучшить FPS.
+          <br><a class="download" href="https://modrinth.com/mod/sodium" target="_blank" rel="noopener">Страница скачивания ↗</a>
+        </div>
+      </details>
+    </article>
+
+    <article class="card">
+      <span class="tag">SHADERS</span>
+      <h3>Iris Shaders</h3>
+      <p>Поддержка шейдеров и визуальное улучшение мира.</p>
+      <details>
+        <summary>Подробнее и скачать</summary>
+        <div class="details-content">
+          Позволяет запускать совместимые шейдер-паки. Для установки выбирай версию под свой Minecraft и загрузчик.
+          <br><a class="download" href="https://modrinth.com/mod/iris" target="_blank" rel="noopener">Страница скачивания ↗</a>
+        </div>
+      </details>
+    </article>
+
+    <article class="card">
+      <span class="tag">UTILITY</span>
+      <h3>JEI</h3>
+      <p>Просмотр предметов, рецептов и способов их создания.</p>
+      <details>
+        <summary>Подробнее и скачать</summary>
+        <div class="details-content">
+          Удобный список предметов и рецептов прямо в игре.
+          <br><a class="download" href="https://modrinth.com/mod/jei" target="_blank" rel="noopener">Страница скачивания ↗</a>
+        </div>
+      </details>
+    </article>
+
+    <article class="card">
+      <span class="tag">BUILDING</span>
+      <h3>Litematica</h3>
+      <p>Работа со схематиками построек.</p>
+      <details>
+        <summary>Подробнее и скачать</summary>
+        <div class="details-content">
+          Помогает загружать схемы построек и использовать их как план при строительстве.
+          <br><a class="download" href="https://modrinth.com/mod/litematica" target="_blank" rel="noopener">Страница скачивания ↗</a>
+        </div>
+      </details>
+    </article>
+
+    <article class="card">
+      <span class="tag">INTERFACE</span>
+      <h3>Mod Menu</h3>
+      <p>Управление установленными модами через меню.</p>
+      <details>
+        <summary>Подробнее и скачать</summary>
+        <div class="details-content">
+          Добавляет удобный список модов и доступ к их настройкам, если они поддерживаются.
+          <br><a class="download" href="https://modrinth.com/mod/modmenu" target="_blank" rel="noopener">Страница скачивания ↗</a>
+        </div>
+      </details>
+    </article>
+
+    <article class="card">
+      <span class="tag">PERFORMANCE</span>
+      <h3>FerriteCore</h3>
+      <p>Оптимизация использования оперативной памяти.</p>
+      <details>
+        <summary>Подробнее и скачать</summary>
+        <div class="details-content">
+          Снижает расход памяти в некоторых конфигурациях Minecraft.
+          <br><a class="download" href="https://modrinth.com/mod/ferrite-core" target="_blank" rel="noopener">Страница скачивания ↗</a>
+        </div>
+      </details>
+    </article>
+
+    <article class="card">
+      <span class="tag">VISUALS</span>
+      <h3>LinkenVisuals</h3>
+      <p>Визуальные дополнения и материалы сообщества.</p>
+      <details>
+        <summary>Подробнее и скачать</summary>
+        <div class="details-content">
+          Перейти к Telegram-боту LinkenVisuals.
+          <br><a class="download" href="https://t.me/LinkenVisuals_bot" target="_blank" rel="noopener">Открыть Telegram ↗</a>
+        </div>
+      </details>
+    </article>
+  </div>
+  <p class="notice" style="margin-top:20px">
+    Важно: перед скачиванием проверяй версию Minecraft и загрузчик модов
+    (Fabric, Forge или NeoForge). Не каждый мод поддерживает каждую версию.
+  </p>
 </section>
 
-<section id="resources">
- <div class="container">
-  <div class="heading"><div class="tag">USEFUL LINKS</div><h2>Полезные ресурсы</h2></div>
-  <div class="resource-list">
-   <div class="resource"><span>Minecraft</span><a href="https://www.minecraft.net/" target="_blank" rel="noopener">Открыть ↗</a></div>
-   <div class="resource"><span>Fabric</span><a href="https://fabricmc.net/" target="_blank" rel="noopener">Открыть ↗</a></div>
-   <div class="resource"><span>Modrinth</span><a href="https://modrinth.com/" target="_blank" rel="noopener">Открыть ↗</a></div>
-   <div class="resource"><span>CurseForge</span><a href="https://www.curseforge.com/minecraft" target="_blank" rel="noopener">Открыть ↗</a></div>
-   <div class="resource"><span>PUBG Mobile</span><a href="https://www.pubgmobile.com/" target="_blank" rel="noopener">Открыть ↗</a></div>
-   <div class="resource"><span>LinkenVisuals Bot</span><a href="https://t.me/LinkenVisuals_bot" target="_blank" rel="noopener">Открыть ↗</a></div>
+<section class="container" id="pubg">
+  <div class="section-head">
+    <h2>PUBG Mobile — TDM</h2>
+    <p>Раздел нашего игрового формата и его локальных правил.</p>
+    <div class="red-line"></div>
   </div>
- </div>
+
+  <div class="profile">
+    <div class="card">
+      <span class="tag">PLAYER PROFILE</span>
+      <h3>Мой PUBG профиль</h3>
+      <p>Игровой ник</p>
+      <h3>ANDRIY9011</h3>
+      <p>ID игрока</p>
+      <div class="profile-id" id="pubgId">52390079200</div>
+      <button class="copy-btn" id="copyId">Скопировать ID</button>
+      <p class="small" id="copyStatus">Профиль ECLIPSEDRAGON</p>
+    </div>
+    <div class="card">
+      <span class="tag">TDM FORMAT</span>
+      <h3>Ограниченный арсенал</h3>
+      <p>В нашем формате используются только три указанных вида оружия:</p>
+      <ul class="rule-list">
+        <li>M416</li>
+        <li>Glock</li>
+        <li>Skorpion</li>
+      </ul>
+      <p class="small">Это правила нашего формата, а не официальные правила PUBG Mobile.</p>
+    </div>
+  </div>
+
+  <div class="section-head" style="margin-top:35px">
+    <h2>Арсенал TDM</h2>
+    <p>Карточки с дополнительной информацией.</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <span class="tag">TDM • M416</span>
+      <h3>M416</h3>
+      <p>Один из разрешённых вариантов в нашем формате.</p>
+      <details>
+        <summary>Подробнее</summary>
+        <div class="details-content">
+          <p>Категория: основное оружие.</p>
+          <p>Использование разрешено правилами нашего TDM.</p>
+          <p class="small">Конкретные комплекты обвесов в этой версии сайта не публикуются.</p>
+        </div>
+      </details>
+    </article>
+
+    <article class="card">
+      <span class="tag">TDM • GLOCK</span>
+      <h3>Glock</h3>
+      <p>Разрешённый пистолет в нашем формате.</p>
+      <details>
+        <summary>Подробнее</summary>
+        <div class="details-content">
+          <p>Категория: дополнительное оружие.</p>
+          <p>Использование разрешено правилами нашего TDM.</p>
+        </div>
+      </details>
+    </article>
+
+    <article class="card">
+      <span class="tag">TDM • SKORPION</span>
+      <h3>Skorpion</h3>
+      <p>Ещё один разрешённый вариант.</p>
+      <details>
+        <summary>Подробнее</summary>
+        <div class="details-content">
+          <p>Категория: дополнительное оружие.</p>
+          <p>Использование разрешено правилами нашего TDM.</p>
+          <p class="small">Дополнительные условия можно уточнить у организатора матча.</p>
+        </div>
+      </details>
+    </article>
+  </div>
 </section>
 
-<section class="dark" id="updates">
- <div class="container">
-  <div class="heading"><div class="tag">CHANGELOG</div><h2>История обновлений</h2><p>Развитие ECLIPSEDRAGON.</p></div>
-  <div class="update"><strong>V9 — RED EDITION</strong><p>Исправления FAQ и оружейных окон, возвращение карточки PUBG, избранное и арсенал.</p></div>
-  <div class="update"><strong>V8 — RED BASE</strong><p>Обновлённый дизайн, каталог Minecraft и раздел TDM.</p></div>
-  <div class="update"><strong>V1 — PROJECT START</strong><p>Начало проекта ECLIPSEDRAGON.</p></div>
- </div>
+<section class="container" id="rules">
+  <div class="section-head">
+    <h2>Правила нашего TDM</h2>
+    <p>Чтобы матчи проходили честно и без споров.</p>
+    <div class="red-line"></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">ОБЯЗАТЕЛЬНО</span>
+      <h3>Основные ограничения</h3>
+      <ul class="rule-list">
+        <li>Разрешены только M416, Glock и Skorpion.</li>
+        <li><strong>Подкаты запрещены.</strong></li>
+        <li>Запрещено использовать баги карты.</li>
+        <li>Нельзя намеренно мешать союзникам.</li>
+        <li>Нужно соблюдать решения организатора.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">FAIR PLAY</span>
+      <h3>Честная игра</h3>
+      <ul class="rule-list">
+        <li>Не оскорблять участников матча.</li>
+        <li>Не спорить во время раунда — спорные моменты обсуждать после.</li>
+        <li>Не выдавать себя за организатора.</li>
+        <li>При спорной ситуации остановиться и обратиться к организатору.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">MATCH FORMAT</span>
+      <h3>Перед началом матча</h3>
+      <ul class="rule-list">
+        <li>Участники подтверждают правила.</li>
+        <li>Проверяется состав команд.</li>
+        <li>Организатор сообщает условия раунда.</li>
+        <li>После матча результат подтверждают обе стороны.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="notice" style="margin-top:20px">
+    Эти правила относятся к формату ECLIPSEDRAGON TDM.
+    Если вы играете по правилам другого турнира, приоритет имеют правила его организаторов.
+  </p>
 </section>
 
-<section id="faq">
- <div class="container">
-  <div class="heading"><div class="tag">FAQ</div><h2>Вопросы и ответы</h2><p>Нажми на вопрос, чтобы увидеть ответ.</p></div>
-  <div class="faq-item">
-   <button class="faq-q" type="button" aria-expanded="false">Что такое ECLIPSEDRAGON?<span class="sign">＋</span></button>
-   <div class="faq-a">Это игровой портал с материалами по Minecraft, PUBG Mobile, модам и игровым настройкам.</div>
+<section class="container" id="checklist">
+  <div class="section-head">
+    <h2>Чек-лист перед матчем</h2>
+    <p>Отметь пункты перед началом игры.</p>
+    <div class="red-line"></div>
   </div>
-  <div class="faq-item">
-   <button class="faq-q" type="button" aria-expanded="false">Все моды подходят для любой версии Minecraft?<span class="sign">＋</span></bu
+  <div class="card checklist">
+    <label><input type="checkbox"> Я знаю правила текущего матча.</label>
+    <label><input type="checkbox"> Я проверил состав команды.</label>
+    <label><input type="checkbox"> Я помню запрет на подкаты.</label>
+    <label><input type="checkbox"> Я готов соблюдать fair play.</label>
+    <label><input type="checkbox"> Я проверил подключение и заряд телефона.</label>
+  </div>
+</section>
+
+<section class="container" id="resources">
+  <div class="section-head">
+    <h2>Полезные ресурсы</h2>
+    <p>Ссылки на игровые проекты и официальные страницы.</p>
+    <div class="red-line"></div>
+  </div>
+  <div class="grid">
+    <a class="card" href="https://modrinth.com/" target="_blank" rel="noopener">
+      <span class="tag">MINECRAFT</span>
+      <h3>Modrinth</h3>
+      <p>Каталог модов и дополнений Minecraft.</p>
+    </a>
+    <a class="card" href="https://www.curseforge.com/minecraft" target="_blank" rel="noopener">
+      <span class="tag">MINECRAFT</span>
+      <h3>CurseForge</h3>
+      <p>Ещё одна большая площадка с модами.</p>
+    </a>
+    <a class="card" href="https://t.me/LinkenVisuals_bot" target="_blank" rel="noopener">
+      <span class="tag">TELEGRAM</span>
+      <h3>LinkenVisuals</h3>
+      <p>Открыть Telegram-бота.</p>
+    </a>
+  </div>
+</section>
+
+<section class="container" id="updates">
+  <div class="section-head">
+    <h2>История обновлений</h2>
+    <p>Что нового в проекте.</p>
+    <div class="red-line"></div>
+  </div>
+  <div class="card timeline">
+    <div class="timeline-item">
+      <h3>V10 — New Chapter</h3>
+      <p>Удалён раздел вопросов и ответов. Добавлены ссылки на страницы скачивания модов, новые правила TDM, запрет на подкаты и чек-лист матча.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>V9 — Gaming Hub</h3>
+      <p>Обновление профиля PUBG, каталога Minecraft и игровых разделов.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>V1 — Start</h3>
+      <p>Начало проекта ECLIPSEDRAGON.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="about">
+  <div class="section-head">
+    <h2>О проекте</h2>
+    <p>ECLIPSEDRAGON — личный игровой проект.</p>
+    <div class="red-line"></div>
+  </div>
+  <div class="card">
+    <h3>Паспорт проекта</h3>
+    <p><strong>Название:</strong> ECLIPSEDRAGON</p>
+    <p><strong>Автор:</strong> Andriy9011</p>
+    <p><strong>Версия:</strong> V10</p>
+    <p><strong>Тематика:</strong> Minecraft, PUBG Mobile, игровые материалы.</p>
+    <p><strong>Стиль:</strong> тёмный интерфейс с красными акцентами.</p>
+    <p class="small">Сайт создан как фанатский проект. Он не связан официально с Mojang или PUBG Mobile.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">ECLIPSE<span>DRAGON</span></div>
+  <p>Gaming • Mods • TDM</p>
+  <p>Created by <strong>Andriy9011</strong></p>
+  <p class="small">© ECLIPSEDRAGON — V10</p>
+</footer>
+
+<button class="top" id="topBtn" title="Наверх">↑</button>
+
+<script>
+(function(){
+  var menuBtn=document.getElementById("menuBtn");
+  var nav=document.getElementById("nav");
+
+  menuBtn.addEventListener("click",function(){
+    nav.classList.toggle("open");
+  });
+
+  var links=nav.querySelectorAll("a");
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener("click",function(){
+      nav.classList.remove("open");
+    });
+  }
+
+  var copyBtn=document.getElementById("copyId");
+  copyBtn.addEventListener("click",function(){
+    var id=document.getElementById("pubgId").textContent.trim();
+    var status=document.getElementById("copyStatus");
+
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(id).then(function(){
+        status.textContent="ID скопирован!";
+      }).catch(function(){
+        status.textContent="Не удалось скопировать. ID: "+id;
+      });
+    }else{
+      status.textContent="Твой PUBG ID: "+id;
+    }
+  });
+
+  var topBtn=document.getElementById("topBtn");
+  topBtn.addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+})();
+</script>
+</body>
+</html>
