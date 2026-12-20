@@ -5,356 +5,488 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090a0d">
-<meta name="description" content="ECLIPSEDRAGON — игровой портал Minecraft и PUBG Mobile">
-<title>ECLIPSEDRAGON | Gaming Portal</title>
+<title>ECLIPSEDRAGON — Ultimate Gaming Portal</title>
+<meta name="description" content="ECLIPSEDRAGON — Minecraft, PUBG Mobile TDM, моды, гайды и игровые ресурсы. Created by Andriy9011.">
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 :root{
- --bg:#090a0d;--panel:#12151c;--panel2:#191d26;
- --red:#ff3042;--red2:#b7192a;--white:#f5f5f7;
- --muted:#9297a5;--border:rgba(255,255,255,.09);
+ --bg:#08090c;
+ --panel:#111319;
+ --panel2:#171a22;
+ --red:#ff303b;
+ --red2:#a80e1b;
+ --white:#f5f5f7;
+ --muted:#9296a3;
+ --line:rgba(255,255,255,.09);
+ --glow:0 0 35px rgba(255,35,48,.15);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ background:var(--bg);color:var(--white);
+ font-family:Inter,Arial,sans-serif;overflow-x:hidden;
+}
 body:before{
  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
- background:radial-gradient(ellipse at 10% 5%,rgba(255,48,66,.11),transparent 35%),
- radial-gradient(ellipse at 90% 65%,rgba(255,48,66,.06),transparent 35%);
+ background:
+ radial-gradient(ellipse at 10% 10%,rgba(255,35,48,.09),transparent 35%),
+ radial-gradient(ellipse at 90% 45%,rgba(120,20,30,.07),transparent 35%);
 }
-a{text-decoration:none;color:inherit}
-button,input{font:inherit}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
 button{cursor:pointer}
-.container{width:min(1160px,92%);margin:auto}
-section{padding:82px 0}
-.section-head{margin-bottom:30px}
-.eyebrow{font-size:11px;color:var(--red);font-weight:900;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
-h2.section-title{font-size:clamp(28px,5vw,43px);font-weight:1000}
-.section-desc{color:var(--muted);line-height:1.75;max-width:680px;margin-top:12px;font-size:14px}
+.container{width:min(1180px,92%);margin:auto}
+section{padding:90px 0}
+.section-head{margin-bottom:35px}
+.eyebrow{
+ color:var(--red);font-family:Orbitron,sans-serif;
+ font-size:11px;letter-spacing:3px;text-transform:uppercase;
+ margin-bottom:13px
+}
+.section-title{
+ font-family:Orbitron,sans-serif;font-size:clamp(25px,4vw,39px);
+ font-weight:900;letter-spacing:-1.5px
+}
+.section-desc{color:var(--muted);margin-top:12px;line-height:1.7;max-width:650px}
 .red{color:var(--red)}
 .muted{color:var(--muted)}
-.btn{
- display:inline-flex;align-items:center;justify-content:center;gap:8px;
- padding:13px 18px;border:1px solid var(--border);border-radius:10px;
- background:var(--panel2);color:white;font-weight:800;font-size:13px;transition:.25s;
+.tag{
+ display:inline-flex;align-items:center;gap:7px;
+ border:1px solid rgba(255,48,59,.3);
+ background:rgba(255,48,59,.08);
+ color:#ff727a;border-radius:30px;padding:7px 12px;
+ font-size:11px;font-weight:800;letter-spacing:1px
 }
-.btn:hover{transform:translateY(-3px);border-color:var(--red)}
-.btn-primary{background:var(--red);border-color:var(--red);box-shadow:0 7px 25px #ff304226}
-.btn-primary:hover{background:#e52639}
-header{position:sticky;top:0;z-index:1000;background:#090a0de8;backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:21px;font-weight:1000;letter-spacing:1px}
-.logo span{color:var(--red)}
-.logo small{display:block;color:var(--muted);font-size:8px;letter-spacing:4px;margin-top:3px}
-.nav-links{display:flex;align-items:center;gap:20px}
-.nav-links a{font-size:12px;color:#c5c6ce;font-weight:800;transition:.2s}
+.btn{
+ display:inline-flex;justify-content:center;align-items:center;gap:9px;
+ border:1px solid var(--line);border-radius:9px;
+ padding:13px 19px;font-weight:800;font-size:13px;
+ transition:.25s;background:var(--panel2);color:white
+}
+.btn:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:var(--glow)}
+.btn-primary{
+ background:linear-gradient(135deg,#ff3945,#a90c1b);
+ border:0;box-shadow:0 8px 28px rgba(255,35,48,.2)
+}
+.btn-primary:hover{box-shadow:0 10px 35px rgba(255,35,48,.4)}
+.card{
+ background:linear-gradient(145deg,rgba(24,27,36,.96),rgba(13,15,20,.98));
+ border:1px solid var(--line);border-radius:16px;
+ transition:.3s;overflow:hidden
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,48,59,.4);box-shadow:var(--glow)}
+/* NAVIGATION */
+header{
+ position:fixed;top:0;left:0;right:0;z-index:1000;
+ background:rgba(8,9,12,.84);backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line)
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{
+ font-family:Orbitron,sans-serif;font-weight:900;font-size:19px;
+ letter-spacing:-1px;display:flex;align-items:center;gap:10px
+}
+.logo-mark{
+ width:35px;height:35px;border-radius:10px;
+ background:linear-gradient(135deg,#ff303b,#700913);
+ display:grid;place-items:center;box-shadow:0 0 22px rgba(255,40,50,.3)
+}
+.logo-mark span{font-size:19px}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:12px;font-weight:700;color:#b9bbc4;transition:.2s}
 .nav-links a:hover{color:var(--red)}
-.menu-toggle{display:none;background:var(--panel2);color:white;border:1px solid var(--border);border-radius:9px;width:43px;height:40px;font-size:22px}
-
+.nav-right{display:flex;align-items:center;gap:12px}
+.menu-btn{
+ display:none;width:42px;height:42px;border:1px solid var(--line);
+ background:var(--panel);color:white;border-radius:9px;font-size:21px
+}
 /* HERO */
-.hero{min-height:630px;display:flex;align-items:center;padding:80px 0;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}
-.hero-tag{display:inline-flex;align-items:center;gap:9px;border:1px solid #ff304255;background:#ff304211;padding:9px 13px;border-radius:30px;color:#ff7782;font-size:11px;font-weight:900;letter-spacing:2px}
-.pulse{width:7px;height:7px;background:var(--red);border-radius:50%;box-shadow:0 0 12px var(--red)}
-.hero h1{font-size:clamp(45px,7vw,80px);line-height:.98;letter-spacing:-3px;margin:27px 0;font-weight:1000}
-.hero h1 span{color:var(--red);text-shadow:0 0 35px #ff304244}
-.hero p{color:var(--muted);line-height:1.8;max-width:540px;font-size:15px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero-art{min-height:340px;display:grid;place-items:center}
-.dragon{width:min(310px,75vw);aspect-ratio:1;border:1px solid #ff304233;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#ff304225,transparent 68%);animation:float 5s ease-in-out infinite}
-.dragon:before,.dragon:after{content:"";position:absolute;inset:16px;border:1px dashed #ff304266;border-radius:50%;animation:spin 25s linear infinite}
-.dragon:after{inset:40px;border-style:solid;animation-direction:reverse;animation-duration:18s}
-.dragon span{font-size:125px;filter:drop-shadow(0 0 30px #ff304277)}
+.hero{min-height:760px;padding:145px 0 80px;display:flex;align-items:center;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero h1{
+ font-family:Orbitron,sans-serif;font-size:clamp(42px,7vw,76px);
+ line-height:1.04;letter-spacing:-4px;margin:22px 0
+}
+.hero h1 span{
+ display:block;color:var(--red);
+ text-shadow:0 0 35px rgba(255,35,48,.25)
+}
+.hero-text{color:#a5a8b2;line-height:1.8;max-width:560px;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-stats{display:flex;gap:35px;margin-top:42px;flex-wrap:wrap}
+.stat strong{font-family:Orbitron;font-size:25px;display:block}
+.stat small{color:var(--muted);font-size:11px}
+.hero-visual{
+ min-height:420px;position:relative;display:grid;place-items:center
+}
+.hero-orbit{
+ width:min(390px,85vw);aspect-ratio:1;border-radius:50%;
+ border:1px solid rgba(255,48,59,.25);
+ display:grid;place-items:center;position:relative;
+ box-shadow:0 0 100px rgba(255,30,45,.08),inset 0 0 80px rgba(255,30,45,.05);
+ animation:float 6s ease-in-out infinite
+}
+.hero-orbit:before,.hero-orbit:after{
+ content:"";position:absolute;border:1px solid rgba(255,48,59,.15);
+ border-radius:50%;inset:30px
+}
+.hero-orbit:after{inset:65px;border-style:dashed;animation:spin 35s linear infinite}
+.dragon{
+ font-size:clamp(115px,20vw,190px);
+ filter:drop-shadow(0 0 35px rgba(255,35,48,.4));
+}
+.orbit-label{
+ position:absolute;background:#15171e;border:1px solid var(--line);
+ padding:10px 14px;border-radius:9px;font-size:11px;font-weight:900;
+ box-shadow:var(--glow)
+}
+.orbit-label.one{top:12%;right:-2%}
+.orbit-label.two{bottom:15%;left:-4%}
+.orbit-label.three{bottom:4%;right:10%}
+@keyframes float{50%{transform:translateY(-12px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{50%{transform:translateY(-14px)}}
-.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:35px}
-.stat strong{display:block;font-size:23px}
-.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
-
 /* TICKER */
-.ticker{overflow:hidden;background:var(--red);padding:12px 0}
-.ticker-track{display:flex;gap:35px;white-space:nowrap;width:max-content;animation:marquee 30s linear infinite;font-size:11px;font-weight:1000;letter-spacing:2px}
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:#101116;padding:15px 0}
+.ticker-track{display:flex;gap:45px;width:max-content;animation:marquee 28s linear infinite}
+.ticker span{font-family:Orbitron;font-size:11px;letter-spacing:2px;color:#a6a8b1}
+.ticker b{color:var(--red);margin-right:12px}
 @keyframes marquee{to{transform:translateX(-50%)}}
-
-/* GENERAL CARDS */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:linear-gradient(145deg,#191d26,#11141a);border:1px solid var(--border);border-radius:17px;padding:22px;transition:.25s;position:relative;overflow:hidden}
-.card:hover{transform:translateY(-5px);border-color:#ff304277;box-shadow:0 15px 40px #0005}
-.card-icon{width:51px;height:51px;border-radius:14px;background:#ff30421b;display:grid;place-items:center;font-size:25px;margin-bottom:18px}
-.card h3{font-size:18px;margin-bottom:9px}
-.card p{font-size:13px;color:var(--muted);line-height:1.7}
-.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
-.tag{display:inline-block;padding:6px 9px;border-radius:7px;background:#ffffff0d;color:#c6c8cf;font-size:10px;font-weight:800}
-.card-link{color:var(--red);font-size:12px;font-weight:900}
-.game-symbol{font-size:47px;margin-bottom:20px}
-.game-card{min-height:245px;display:flex;flex-direction:column;justify-content:flex-end}
-.game-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,#ff30422b,transparent 55%);pointer-events:none}
-.game-card>*{position:relative}
-
-/* CATALOG */
-.catalog-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:23px}
-.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--border);border-radius:10px;color:white;padding:13px;outline:none}
-.search:focus{border-color:var(--red)}
-.filter-btn{border:1px solid var(--border);background:var(--panel);color:#bbb;padding:11px 14px;border-radius:9px;font-size:12px;font-weight:800}
-.filter-btn.active{background:var(--red);border-color:var(--red);color:white}
-.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.mod-card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:18px;transition:.25s}
-.mod-card:hover{border-color:#ff304277;transform:translateY(-4px)}
-.mod-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
-.mod-icon{font-size:28px}
-.favorite{background:none;border:0;color:#777;font-size:22px}
-.favorite.active{color:#ffce48}
-.mod-card h3{font-size:16px;margin-bottom:7px}
-.mod-card p{color:var(--muted);font-size:12px;line-height:1.6;min-height:40px}
-.mod-meta{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.mod-actions{display:flex;gap:8px}
-.small-btn{flex:1;border:1px solid var(--border);background:var(--panel2);color:white;border-radius:8px;padding:10px 7px;font-size:11px;font-weight:800}
-.small-btn.primary{background:var(--red);border-color:var(--red)}
-
+/* GAMES */
+.games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.game-card{padding:25px;min-height:240px;position:relative}
+.game-icon{font-size:38px;margin-bottom:24px}
+.game-card h3{font-family:Orbitron;font-size:18px;margin-bottom:10px}
+.game-card p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:20px}
+.game-card .game-number{position:absolute;right:20px;top:20px;color:#454852;font-family:Orbitron;font-size:12px}
+/* MODS */
+.catalog-tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+.field{
+ background:#11141b;border:1px solid var(--line);color:white;
+ border-radius:9px;padding:12px 14px;outline:none;min-width:170px
+}
+.field:focus{border-color:var(--red)}
+.mods-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.mod-card{padding:22px;display:flex;flex-direction:column;min-height:240px}
+.mod-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.mod-icon{
+ width:46px;height:46px;border-radius:12px;background:#25202a;
+ display:grid;place-items:center;font-size:23px
+}
+.mod-card h3{font-size:17px;margin-bottom:8px}
+.mod-card p{font-size:12px;line-height:1.7;color:var(--muted);flex:1}
+.mod-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:8px}
+.mod-category{font-size:10px;color:#ff727a;text-transform:uppercase;letter-spacing:1px;font-weight:900}
+.small-btn{padding:9px 12px;font-size:11px}
 /* TDM */
 .tdm-banner{
- border:1px solid #ff304255;border-radius:20px;padding:30px;
- background:linear-gradient(120deg,#241116,#15131a 65%,#241116);
- display:flex;align-items:center;justify-content:space-between;gap:25px;margin-bottom:22px;overflow:hidden;
+ border:1px solid rgba(255,48,59,.3);border-radius:18px;
+ background:
+ radial-gradient(ellipse at 90% 10%,rgba(255,35,48,.2),transparent 50%),
+ linear-gradient(120deg,#17151b,#101116);
+ padding:35px;display:flex;align-items:center;justify-content:space-between;
+ gap:25px;margin-bottom:25px
 }
-.tdm-banner h3{font-size:clamp(26px,4vw,40px);margin:10px 0}
-.tdm-banner p{color:var(--muted);font-size:13px;line-height:1.7;max-width:600px}
-.tdm-emblem{font-size:90px;filter:drop-shadow(0 0 20px #ff304277)}
-.tdm-label{display:inline-block;background:var(--red);padding:6px 10px;border-radius:6px;font-size:10px;font-weight:1000;letter-spacing:2px}
-.weapon-card{cursor:pointer}
-.weapon-card .weapon-icon{font-size:35px;margin-bottom:15px}
-.weapon-card .weapon-type{color:var(--red);font-size:10px;font-weight:900;letter-spacing:1px;margin-bottom:7px}
-.weapon-card h3{font-size:20px}
-.weapon-card p{margin-top:8px}
-.tdm-panel{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:23px;margin-top:18px}
-.tdm-panel h3{margin-bottom:15px}
-.training-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.training-item{padding:15px;border-radius:11px;background:var(--panel2);border:1px solid var(--border)}
-.training-item strong{display:block;font-size:13px;margin-bottom:6px}
-.training-item span{font-size:12px;color:var(--muted);line-height:1.6}
-.progress-row{display:flex;justify-content:space-between;gap:10px;margin:13px 0 7px;font-size:12px}
-.progress{height:8px;border-radius:10px;background:#ffffff12;overflow:hidden}
-.progress span{display:block;height:100%;background:var(--red);border-radius:10px}
-.player-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.player-form input,.player-form select{width:100%;padding:12px;background:var(--panel2);border:1px solid var(--border);border-radius:9px;color:white;outline:none}
+.tdm-banner h3{font-family:Orbitron;font-size:clamp(22px,4vw,34px);margin:12px 0}
+.tdm-banner p{color:var(--muted);line-height:1.7;font-size:13px;max-width:620px}
+.tdm-symbol{font-size:85px;filter:drop-shadow(0 0 20px rgba(255,35,48,.3))}
+.rule-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 28px}
+.rule{padding:17px;border-radius:12px;background:#13151c;border:1px solid var(--line)}
+.rule strong{display:block;font-family:Orbitron;font-size:14px;margin-bottom:7px}
+.rule span{font-size:11px;color:var(--muted)}
+.weapon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.weapon-card{padding:23px;cursor:pointer;position:relative}
+.weapon-card .weapon-art{
+ height:105px;border-radius:10px;background:
+ linear-gradient(135deg,rgba(255,48,59,.12),rgba(255,255,255,.02));
+ display:grid;place-items:center;font-size:48px;margin-bottom:19px
+}
+.weapon-card h3{font-family:Orbitron;font-size:17px;margin-bottom:8px}
+.weapon-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.weapon-card .open-details{margin-top:17px;color:var(--red);font-size:11px;font-weight:900}
+.tdm-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.info-panel{padding:25px}
+.info-panel h3{font-family:Orbitron;font-size:16px;margin-bottom:18px}
+.info-list{list-style:none;display:grid;gap:13px}
+.info-list li{font-size:13px;color:#b9bbc4;line-height:1.6}
+.info-list li b{color:white}
+.player-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.player-form input,.player-form select{
+ width:100%;padding:12px;border-radius:8px;background:#0c0e13;
+ border:1px solid var(--line);color:white;outline:none
+}
+.player-form input:focus,.player-form select:focus{border-color:var(--red)}
 .player-form button{grid-column:1/-1}
-.player-result{display:none;margin-top:15px;padding:16px;border:1px solid #ff304255;border-radius:12px;background:#ff304210;line-height:1.8}
-
-/* GUIDES */
-.guide-number{font-size:34px;font-weight:1000;color:#ff304255;margin-bottom:15px}
-.guide-card{cursor:pointer}
-
-/* RESOURCES */
-.resource-link{display:flex;align-items:center;gap:14px;padding:15px;background:var(--panel);border:1px solid var(--border);border-radius:12px;transition:.2s}
-.resource-link:hover{border-color:var(--red);transform:translateY(-2px)}
-.resource-icon{font-size:25px}
-.resource-link strong{display:block;font-size:13px}
-.resource-link span{font-size:11px;color:var(--muted)}
-.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-
-/* FAQ */
-.faq-item{border-bottom:1px solid var(--border);padding:17px 0}
-.faq-question{display:flex;justify-content:space-between;gap:15px;font-weight:800;font-size:14px;cursor:pointer}
-.faq-answer{display:none;color:var(--muted);font-size:13px;line-height:1.7;padding-top:13px}
-.faq-item.open .faq-answer{display:block}
-.faq-item.open .faq-plus{color:var(--red)}
-
-/* MODAL */
-.modal{position:fixed;inset:0;background:#000c;z-index:2000;display:none;align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}
-.modal-box{width:min(560px,100%);max-height:85vh;overflow:auto;background:#151820;border:1px solid #ff304255;border-radius:17px;padding:25px;position:relative}
-.modal-close{position:absolute;right:15px;top:12px;background:none;border:0;color:white;font-size:25px}
-.modal-box h3{font-size:24px;margin:12px 35px 12px 0}
-.modal-box p{color:var(--muted);line-height:1.75;font-size:14px}
-.modal-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
-
-/* FOOTER */
-footer{border-top:1px solid var(--border);padding:35px 0;background:#08090c}
-.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
-footer p{font-size:11px;color:var(--muted);line-height:1.7}
-.back-top{position:fixed;right:18px;bottom:18px;width:43px;height:43px;border:1px solid #ff304255;background:var(--panel);color:var(--red);border-radius:12px;font-size:20px;z-index:900;display:none}
-.back-top.show{display:block}
-.toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%) translateY(20px);background:#20242d;border:1px solid #ff304255;color:white;padding:12px 18px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:3000}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--border);border-radius:13px}
-
-@media(max-width:850px){
- .menu-toggle{display:block}
- .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#101218;border-bottom:1px solid var(--border);padding:20px;flex-direction:column;align-items:stretch;gap:18px}
- .nav-links.open{display:flex!important}
- .nav-links a{font-size:14px}
- .hero-grid{grid-template-columns:1fr}
- .hero-art{min-height:250px}
- .dragon{width:230px}
- .dragon span{font-size:95px}
- .grid,.mod-grid{grid-template-columns:repeat(2,1fr)}
- .resource-grid{grid-template-columns:repeat(2,1fr)}
+.player-result{
+ margin-top:15px;padding:16px;border:1px solid rgba(255,48,59,.25);
+ border-radius:10px;background:rgba(255,48,59,.06);display:none
 }
-@media(max-width:560px){
- section{padding:62px 0}
- .hero{padding:60px 0}
+/* GUIDES */
+.guides-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.guide{padding:22px}
+.guide .guide-icon{font-size:28px;margin-bottom:18px}
+.guide h3{font-size:16px;margin-bottom:9px}
+.guide p{font-size:12px;color:var(--muted);line-height:1.7}
+.guide button{margin-top:18px}
+/* RESOURCES */
+.resources-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.resource{
+ padding:19px;display:flex;align-items:center;gap:14px
+}
+.resource-icon{
+ width:42px;height:42px;display:grid;place-items:center;
+ background:#25202a;border-radius:10px;font-size:20px;flex-shrink:0
+}
+.resource h4{font-size:13px;margin-bottom:4px}
+.resource p{font-size:11px;color:var(--muted)}
+.resource .arrow{margin-left:auto;color:var(--red)}
+/* ABOUT / FAQ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about-panel{padding:28px}
+.about-panel h3{font-family:Orbitron;margin-bottom:15px}
+.about-panel p{font-size:13px;color:var(--muted);line-height:1.8}
+.faq-list{display:grid;gap:10px}
+.faq-item{border:1px solid var(--line);border-radius:11px;background:#111319;overflow:hidden}
+.faq-question{
+ width:100%;display:flex;justify-content:space-between;gap:15px;
+ padding:17px;background:none;border:0;color:white;text-align:left;font-weight:800;font-size:13px
+}
+.faq-answer{display:none;padding:0 17px 17px;color:var(--muted);font-size:12px;line-height:1.8}
+.faq-item.active .faq-answer{display:block}
+.faq-item.active .faq-question span{color:var(--red)}
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:35px 0;background:#090a0e}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-copy{font-size:12px;color:var(--muted);line-height:1.8}
+.footer-copy strong{color:white}
+.footer-links{display:flex;gap:17px;flex-wrap:wrap}
+.footer-links a{font-size:11px;color:#a5a8b2}
+.footer-links a:hover{color:var(--red)}
+/* MODAL */
+.modal{
+ position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(9px);
+ display:none;align-items:center;justify-content:center;padding:18px;z-index:2000
+}
+.modal.show{display:flex}
+.modal-box{
+ width:min(570px,100%);max-height:85vh;overflow:auto;
+ background:#151820;border:1px solid rgba(255,48,59,.3);
+ border-radius:17px;padding:28px;box-shadow:0 20px 80px rgba(0,0,0,.6)
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head h3{font-family:Orbitron;font-size:19px}
+.close-modal{background:#292c35;border:0;color:white;border-radius:8px;width:35px;height:35px;font-size:20px}
+.modal-content{font-size:13px;line-height:1.8;color:#c1c3cc}
+.modal-content h4{color:white;margin:15px 0 7px}
+.modal-content ul{padding-left:20px}
+.modal-content li{margin:5px 0}
+.modal-content .loadout{
+ background:#0e1016;padding:14px;border-radius:10px;margin-top:13px;
+ border:1px solid var(--line)
+}
+.modal-content .loadout b{color:#ff737b}
+.toast{
+ position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);
+ background:#20232b;border:1px solid var(--red);padding:12px 18px;
+ border-radius:9px;font-size:12px;opacity:0;pointer-events:none;
+ transition:.3s;z-index:3000
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.top-button{
+ position:fixed;right:20px;bottom:20px;width:42px;height:42px;
+ border:1px solid var(--line);border-radius:10px;background:#171a22;
+ color:white;font-size:18px;display:none;z-index:500
+}
+.top-button.show{display:block}
+/* RESPONSIVE */
+@media(max-width:900px){
+ .nav-links{
+  display:none;position:absolute;top:76px;left:0;right:0;
+  background:#101218;padding:20px 5%;border-bottom:1px solid var(--line);
+  flex-direction:column;align-items:flex-start;gap:19px
+ }
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .nav-right .btn{display:none}
+ .hero-grid{grid-template-columns:1fr}
+ .hero{padding-top:130px}
+ .hero-visual{min-height:300px}
+ .hero-orbit{width:290px}
+ .games-grid,.mods-grid,.weapon-grid,.guides-grid,.resources-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ section{padding:65px 0}
  .hero h1{letter-spacing:-2px}
  .hero-stats{gap:20px}
- .grid,.mod-grid,.resource-grid{grid-template-columns:1fr}
- .tdm-banner{padding:22px}
- .tdm-emblem{font-size:55px}
- .training-list,.player-form{grid-template-columns:1fr}
+ .games-grid,.mods-grid,.weapon-grid,.guides-grid,.resources-grid,
+ .rule-strip,.tdm-columns,.about-grid{grid-template-columns:1fr}
+ .tdm-banner{padding:23px}
+ .tdm-symbol{font-size:55px}
+ .player-form{grid-template-columns:1fr}
  .player-form button{grid-column:auto}
- .footer-row{align-items:flex-start;flex-direction:column}
+ .footer-inner{align-items:flex-start;flex-direction:column}
+ .catalog-tools .field{width:100%}
 }
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="container nav">
-  <a href="#home" class="logo">ECLIPSE<span>DRAGON</span><small>GAMING UNIVERSE</small></a>
+  <a class="logo" href="#home">
+   <span class="logo-mark"><span>🐉</span></span>
+   ECLIPSE<span class="red">DRAGON</span>
+  </a>
   <nav class="nav-links" id="navLinks">
-   <a href="#home">ГЛАВНАЯ</a>
-   <a href="#games">ИГРЫ</a>
-   <a href="#minecraft">MINECRAFT</a>
+   <a href="#home">Главная</a>
+   <a href="#games">Игры</a>
+   <a href="#mods">Моды</a>
    <a href="#tdm">TDM</a>
-   <a href="#guides">ГАЙДЫ</a>
-   <a href="#about">О ПРОЕКТЕ</a>
+   <a href="#guides">Гайды</a>
+   <a href="#resources">Ресурсы</a>
+   <a href="#about">О проекте</a>
   </nav>
-  <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+  <div class="nav-right">
+   <a class="btn btn-primary" href="#tdm">TDM HUB ↗</a>
+   <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+  </div>
  </div>
 </header>
 
 <main>
-<!-- HOME -->
 <section class="hero" id="home">
  <div class="container hero-grid">
   <div>
-   <div class="hero-tag"><span class="pulse"></span> GAMING PORTAL ONLINE</div>
-   <h1>ENTER THE<br><span>GAME</span><br>UNIVERSE.</h1>
-   <p>ECLIPSEDRAGON — игровое пространство для Minecraft и PUBG Mobile. Моды, полезные материалы, тактики, тренировки и всё самое интересное в одном месте.</p>
+   <span class="tag">● ULTIMATE GAMING PORTAL</span>
+   <h1>ENTER THE<br><span>ECLIPSE</span></h1>
+   <p class="hero-text">
+    Добро пожаловать в ECLIPSEDRAGON — игровое пространство Minecraft и PUBG Mobile.
+    Моды, полезные гайды, TDM-сборки и игровые ресурсы в одном месте.
+   </p>
    <div class="hero-actions">
-    <a class="btn btn-primary" href="#games">ОТКРЫТЬ ПОРТАЛ ↗</a>
-    <a class="btn" href="#tdm">МОЙ TDM</a>
+    <a class="btn btn-primary" href="#games">Исследовать портал ↗</a>
+    <a class="btn" href="#tdm">Открыть TDM</a>
    </div>
    <div class="hero-stats">
-    <div class="stat"><strong>02</strong><span>ИГРОВЫХ МИРА</span></div>
-    <div class="stat"><strong>24/7</strong><span>ДОСТУП К ПОРТАЛУ</span></div>
-    <div class="stat"><strong>∞</strong><span>ВОЗМОЖНОСТЕЙ</span></div>
+    <div class="stat"><strong>02</strong><small>ОСНОВНЫЕ ИГРЫ</small></div>
+    <div class="stat"><strong>07+</strong><small>МОДОВ В КАТАЛОГЕ</small></div>
+    <div class="stat"><strong>∞</strong><small>ИГРОВЫХ ВОЗМОЖНОСТЕЙ</small></div>
    </div>
   </div>
-  <div class="hero-art"><div class="dragon"><span>🐉</span></div></div>
+  <div class="hero-visual">
+   <div class="hero-orbit">
+    <div class="dragon">🐉</div>
+    <div class="orbit-label one">MINECRAFT</div>
+    <div class="orbit-label two">PUBG MOBILE</div>
+    <div class="orbit-label three">EST. 2026</div>
+   </div>
+  </div>
  </div>
 </section>
 
-<div class="ticker"><div class="ticker-track">
- <span>⚡ ECLIPSEDRAGON</span><span>◆ MINECRAFT</span><span>◆ PUBG MOBILE</span><span>◆ TDM MODE</span><span>◆ GAMING COMMUNITY</span><span>◆ MODS & GUIDES</span>
- <span>⚡ ECLIPSEDRAGON</span><span>◆ MINECRAFT</span><span>◆ PUBG MOBILE</span><span>◆ TDM MODE</span><span>◆ GAMING COMMUNITY</span><span>◆ MODS & GUIDES</span>
-</div></div>
+<div class="ticker">
+ <div class="ticker-track">
+  <span><b>✦</b>MINECRAFT MODS</span><span><b>✦</b>PUBG MOBILE TDM</span>
+  <span><b>✦</b>GAMING GUIDES</span><span><b>✦</b>LOADOUTS</span>
+  <span><b>✦</b>ECLIPSEDRAGON</span><span><b>✦</b>MINECRAFT MODS</span>
+  <span><b>✦</b>PUBG MOBILE TDM</span><span><b>✦</b>GAMING GUIDES</span>
+  <span><b>✦</b>LOADOUTS</span><span><b>✦</b>ECLIPSEDRAGON</span>
+ </div>
+</div>
 
-<!-- GAMES -->
 <section id="games">
  <div class="container">
   <div class="section-head">
-   <div class="eyebrow">CHOOSE YOUR WORLD</div>
-   <h2 class="section-title">ИГРОВЫЕ <span class="red">МИРЫ</span></h2>
-   <p class="section-desc">Выбирай игру и переходи к нужным материалам.</p>
+   <div class="eyebrow">01 / GAME ZONE</div>
+   <h2 class="section-title">ТВОИ <span class="red">ИГРЫ</span></h2>
+   <p class="section-desc">Выбирай направление и погружайся в игровые материалы.</p>
   </div>
-  <div class="grid">
-   <a href="#minecraft" class="card game-card">
-    <div class="game-symbol">⛏️</div><h3>Minecraft</h3>
-    <p>Моды, оптимизация, полезные дополнения и инструкции.</p>
-    <div class="card-bottom"><span class="tag">SANDBOX</span><span class="card-link">ОТКРЫТЬ ↗</span></div>
-   </a>
-   <a href="#tdm" class="card game-card">
-    <div class="game-symbol">🎯</div><h3>PUBG Mobile — TDM</h3>
-    <p>Оружие, тренировки, тактики и всё для командного боя.</p>
-    <div class="card-bottom"><span class="tag">TEAM DEATHMATCH</span><span class="card-link">ОТКРЫТЬ ↗</span></div>
-   </a>
-   <div class="card game-card">
-    <div class="game-symbol">🚀</div><h3>Coming Soon</h3>
-    <p>Новые игровые проекты и разделы появятся здесь.</p>
-    <div class="card-bottom"><span class="tag">IN DEVELOPMENT</span><span class="card-link">СКОРО</span></div>
-   </div>
+  <div class="games-grid">
+   <article class="card game-card">
+    <span class="game-number">GAME_01</span>
+    <div class="game-icon">⛏️</div>
+    <h3>MINECRAFT</h3>
+    <p>Моды, оптимизация, полезные дополнения и материалы для твоего мира.</p>
+    <a class="btn small-btn" href="#mods">Открыть каталог ↗</a>
+   </article>
+   <article class="card game-card">
+    <span class="game-number">GAME_02</span>
+    <div class="game-icon">🎯</div>
+    <h3>PUBG MOBILE</h3>
+    <p>TDM, оружие, сборки, тренировки и полезные игровые советы.</p>
+    <a class="btn small-btn" href="#tdm">Открыть TDM ↗</a>
+   </article>
+   <article class="card game-card">
+    <span class="game-number">GAME_03</span>
+    <div class="game-icon">🔒</div>
+    <h3>COMING SOON</h3>
+    <p>Новые игры и разделы появятся в следующих обновлениях портала.</p>
+    <span class="tag">В РАЗРАБОТКЕ</span>
+   </article>
   </div>
  </div>
 </section>
 
-<!-- MINECRAFT -->
-<section id="minecraft">
+<section id="mods">
  <div class="container">
   <div class="section-head">
-   <div class="eyebrow">MINECRAFT DATABASE</div>
-   <h2 class="section-title">MINECRAFT <span class="red">MODS</span></h2>
-   <p class="section-desc">Каталог дополнений. Ищи моды, добавляй их в избранное и открывай страницы загрузки.</p>
+   <div class="eyebrow">02 / MINECRAFT DATABASE</div>
+   <h2 class="section-title">MOD <span class="red">CATALOG</span></h2>
+   <p class="section-desc">Подборка полезных дополнений для Minecraft. Нажми «Подробнее», чтобы открыть информацию и ссылку.</p>
   </div>
   <div class="catalog-tools">
-   <input id="modSearch" class="search" placeholder="🔎 Поиск модов...">
-   <button class="filter-btn active" data-filter="all">ВСЕ</button>
-   <button class="filter-btn" data-filter="optimization">ОПТИМИЗАЦИЯ</button>
-   <button class="filter-btn" data-filter="graphics">ГРАФИКА</button>
-   <button class="filter-btn" data-filter="utility">ПОЛЕЗНЫЕ</button>
-   <button class="filter-btn" data-filter="favorite">⭐ ИЗБРАННОЕ</button>
+   <input class="field" id="modSearch" placeholder="🔎 Поиск модов...">
+   <select class="field" id="modFilter">
+    <option value="all">Все категории</option>
+    <option value="performance">Оптимизация</option>
+    <option value="graphics">Графика</option>
+    <option value="utility">Утилиты</option>
+    <option value="visual">Визуалы</option>
+   </select>
+   <select class="field" id="modSort">
+    <option value="default">Стандартная сортировка</option>
+    <option value="az">По названию A–Z</option>
+   </select>
   </div>
-  <div class="mod-grid" id="modGrid"></div>
+  <div class="mods-grid" id="modsGrid"></div>
+  <p class="muted" id="modCount" style="font-size:12px;margin-top:18px"></p>
  </div>
 </section>
 
-<!-- TDM -->
 <section id="tdm">
  <div class="container">
   <div class="section-head">
-   <div class="eyebrow">PUBG MOBILE SPECIAL SECTION</div>
-   <h2 class="section-title">PUBG MOBILE <span class="red">/ TDM</span></h2>
-   <p class="section-desc">Отдельное пространство для TDM-игроков. Оружие, тренировки, командная игра и личный профиль.</p>
+   <div class="eyebrow">03 / PUBG MOBILE</div>
+   <h2 class="section-title">TDM <span class="red">ZONE</span></h2>
+   <p class="section-desc">Отдельный раздел для TDM. Оружие, обвесы, тренировки и твоя карточка игрока.</p>
   </div>
 
   <div class="tdm-banner">
    <div>
-    <span class="tdm-label">TEAM DEATHMATCH</span>
+    <span class="tag">PUBG MOBILE / TEAM DEATHMATCH</span>
     <h3>WELCOME TO <span class="red">TDM</span></h3>
-    <p>Быстрые раунды, постоянные перестрелки и командная работа. Здесь собраны материалы, которые помогут лучше разобраться в режиме.</p>
-    <div style="margin-top:18px"><a class="btn btn-primary" href="#tdm-weapons">ИЗУЧИТЬ ОРУЖИЕ ↗</a></div>
+    <p>Здесь собраны правила и сборки для нашего TDM-раздела. Главный принцип — M416. Для пистолетов доступны Glock и Skorpion.</p>
+    <a class="btn btn-primary" href="#tdm-weapons" style="margin-top:20px">Посмотреть оружие ↓</a>
    </div>
-   <div class="tdm-emblem">🎯</div>
+   <div class="tdm-symbol">🎯</div>
   </div>
 
-  <div class="grid">
-   <div class="card">
-    <div class="card-icon">🔫</div><h3>ОРУЖИЕ</h3>
-    <p>База популярных видов оружия и рекомендации по выбору под свой стиль.</p>
-    <div class="card-bottom"><span class="tag">LOADOUTS</span><a class="card-link" href="#tdm-weapons">ОТКРЫТЬ ↗</a></div>
-   </div>
-   <div class="card">
-    <div class="card-icon">🧠</div><h3>ТАКТИКА</h3>
-    <p>Командное взаимодействие, контроль карты и принятие решений.</p>
-    <div class="card-bottom"><span class="tag">TEAMPLAY</span><a class="card-link" href="#tdm-tactics">ОТКРЫТЬ ↗</a></div>
-   </div>
-   <div class="card">
-    <div class="card-icon">⚡</div><h3>ТРЕНИРОВКА</h3>
-    <p>Практика прицеливания, контроля отдачи и игрового движения.</p>
-    <div class="card-bottom"><span class="tag">PRACTICE</span><a class="card-link" href="#tdm-training">ОТКРЫТЬ ↗</a></div>
-   </div>
+  <div class="rule-strip">
+   <div class="rule"><strong>01 / M416</strong><span>Основное оружие TDM</span></div>
+   <div class="rule"><strong>02 / GLOCK</strong><span>Разрешённый пистолет</span></div>
+   <div class="rule"><strong>03 / SKORPION</strong><span>Разрешённый пистолет</span></div>
   </div>
 
-  <div class="tdm-panel" id="tdm-weapons">
-   <div class="eyebrow">WEAPON DATABASE</div>
-   <h3>ПОПУЛЯРНОЕ ОРУЖИЕ</h3>
-   <p class="section-desc" style="margin:0 0 20px">Нажми на карточку, чтобы прочитать описание и советы.</p>
-   <div class="grid" id="weaponGrid">
-    <div class="card weapon-card" data-weapon="M416">
-     <div class="weapon-icon">🔫</div><div class="weapon-type">ASSAULT RIFLE</div><h3>M416</h3><p>Универсальная штурмовая винтовка. Подходит для разных игровых ситуаций.</p>
-     <div class="card-bottom"><span class="tag">УНИВЕРСАЛЬНОСТЬ</span><span class="card-link">ПОДРОБНЕЕ ↗</span></div>
-    </div>
-    <div class="card weapon-card" data-weapon="UMP45">
-     <div class="weapon-icon">⚡</div><div class="weapon-type">SUBMACHINE GUN</div><h3>UMP45</h3><p>Пистолет-пулемёт для динамичного стиля игры.</p>
-     <div class="card-bottom"><span class="tag">МОБИЛЬНОСТЬ</span><span class="card-link">ПОДРОБНЕЕ ↗</span></div>
-    </div>
-    <div class="card weapon-card" data-weapon="AKM">
-     <div class="weapon-icon">💥</div><div class="weapon-type">ASSAULT RIFLE</div><h3>AKM</h3><p>Оружие с мощным уроном и заметной отдачей.</p>
-     <div class="card-bottom"><span class="tag">УРОН</span><span class="card-link">ПОДРОБНЕЕ ↗</span></div>
-    </div>
-    <div class="card weapon-card" data-weapon="M762">
-     <div class="weapon-icon">🔥</div><div class="weapon-type">ASSAULT RIFLE</div><h3>M762</h3><p>Вариант для игроков, которым нравится интенсивная стрельба.</p>
-     <div class="card-bottom"><span class="tag">АГРЕССИВНЫЙ СТИЛЬ</span><span class="card-link">ПОДРОБНЕЕ ↗</span></div>
-    </div>
-    <div class="card weapon-card" data-weapon="MP5K">
-     <div class="weapon-icon">🎯</div><div class="weapon-type">SUBMACHINE GUN</div><h3>MP5K</h3><p>Компактный пистолет-пулемёт для ближних столкновений.</p>
-     <div class="card
+  <div id="tdm-weapons">
+   <div class="section-head">
+    <div class="eyebrow">TDM / WEAPON DATABASE</div>
+    <h2 class="section-title">TDM <span class="red">LOADOUTS</span></h2>
+    <p class="section-desc">Три варианта оружия. Нажми на карточку, чтобы посмотреть комплектацию.</p>
+   </div>
+   <div class="weapon-grid">
+    <article class="card weapon-card" data-weapon="m416">
+     <div class="weapon-art">🔫</div>
+     <span class="tag">MAIN WEAPON</span>
+     <h3>M416</h3>
+     <p>Главное оружие нашего TDM. Подро
